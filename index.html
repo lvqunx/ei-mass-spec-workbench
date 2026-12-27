@@ -747,6 +747,28 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
 .author-contact .author-copy{min-height:28px}
 
 </style>
+<style id="inductive-animation-style">
+/* Verified i-cleavage topology animation; other schematic modes are unchanged. */
+.i-animation-info{padding:9px 11px;border-top:1px solid var(--border);margin-top:5px;background:var(--panel-2);color:var(--text);font-size:13px;line-height:1.52}
+.i-animation-info[hidden]{display:none!important}
+.i-animation-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.i-animation-head #iAnimStage{color:var(--ink);font-weight:650}
+.i-animation-head #iAnimBond{color:var(--muted)}
+.i-animation-products{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:5px}
+.i-animation-products #iAnimParent{color:var(--ink);font-weight:600}
+.i-animation-products #iAnimIon{color:var(--alpha);font-weight:650}
+.i-animation-products #iAnimLost{color:var(--inductive);font-weight:650}
+.i-product-label{position:absolute;box-sizing:border-box;padding:5px 4px;font:600 11px/1.3 var(--mono);text-align:center;white-space:normal;overflow-wrap:anywhere;pointer-events:none;border-radius:2px;min-height:26px;color:#e8ffee}
+.i-product-ion{background:#1b4037ef;border:1px solid #a9e6d0}
+.i-product-neutral{background:#493420ef;border:1px solid #ffc38e;color:#fff2de}
+#viewportWrap.inductive-animation .hud-top-left #hudFrameBadge{display:inline-flex;color:#d1e3dc}
+@media(max-width:690px){.i-animation-info{font-size:12px;padding:7px 8px}.i-product-label{font-size:10px}.i-animation-products{gap:4px 8px}.inductive-animation .hud-top-left #hudFrameBadge{display:none!important}}
+
+</style>
+<style id="i-electron-arrow-style">
+.i-arrow-note{margin:6px 0 0;padding-top:5px;border-top:1px solid var(--border);font-size:12.5px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}.i-arrow-note[hidden]{display:none!important}
+@media(max-width:690px){.i-arrow-note{font-size:12px}.inductive-animation .phase-pill{white-space:normal}}
+</style>
 </head>
 <body>
 
@@ -859,16 +881,22 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
               <button class="phase-pill" data-p="0.62">3. 断键重组</button>
               <button class="phase-pill" data-p="0.90">4. 产物分离</button>
             </div>
+            <section class="i-animation-info" id="iAnimationInfo" hidden aria-label="i裂解动画原子归属">
+              <div class="i-animation-head"><b id="iAnimStage"></b><span id="iAnimBond"></span><span class="mode-note">机理示意，非动力学模拟</span></div>
+              <div class="i-animation-products"><span id="iAnimParent"></span><span aria-hidden="true">→</span><span id="iAnimIon"></span><span aria-hidden="true">+</span><span id="iAnimLost"></span></div>
+              <p id="iAnimElectron" class="i-arrow-note" hidden></p>
+            </section>
+
             <details class="mech-details" id="mechDetails"><summary id="mechanismSummary">机理说明</summary><div class="mech-explain" id="mechExplain">点击碎片或谱峰查看过程。</div></details>
           </div>
         </div>
 
         <div class="card">
           <div class="card-title">
-            <span>理论碎片谱</span>
+            <span>经验预测碎片谱</span>
             <div class="spectrum-tools">
-              <button class="btn btn-sm btn-ghost active" id="specViewNet" title="包含最大烷基竞争、醚/胺 i裂解降权与二级脱烯烃扣减">净丰度</button>
-              <button class="btn btn-sm btn-ghost" id="specViewRaw" title="对比未扣减二级消耗前的初生权重">初生权重</button>
+              <button class="btn btn-sm btn-ghost active" id="specViewNet" title="人工机理经验权重，未经实验峰强标定">经验净权重</button>
+              <button class="btn btn-sm btn-ghost" id="specViewRaw" title="未扣减二级消耗的旧经验权重，并非实测分支比">经验初生权重</button>
               <label style="font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
                 <input type="checkbox" id="toggleExpOverlay" /> 叠加输入峰
               </label>
@@ -881,6 +909,7 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
             <svg id="specSvg"></svg>
             <div id="specTooltip" class="spec-tooltip hidden"></div>
           </div>
+          <p class="mode-note" style="margin:6px 0 0">预测峰高为人工机理经验权重，未经实测丰度标定；M只表示位置。i裂解的合格候选按保守经验档预测峰高；同m/z强度线取最大经验权重，新增i不叠加额外机理奖励。</p>
         </div>
       </div>
     </div>
@@ -902,7 +931,7 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
 
   <!-- ===================== TAB 3: 图片识峰与反向匹配 ===================== -->
   <section id="tab-imgmatch" class="tab-pane" aria-labelledby="heading-imgmatch">
-    <div class="page-heading"><h2 class="page-title" id="heading-imgmatch"><small aria-hidden="true">/03</small>谱图反查</h2><p class="page-note">输入分子式或母离子约束，比较理论谱与官能团机理。</p></div>
+    <div class="page-heading"><h2 class="page-title" id="heading-imgmatch"><small aria-hidden="true">/03</small>谱图反查</h2><p class="page-note">输入分子式或母离子约束，比较经验预测谱与官能团机理；匹配分不是实验鉴定概率。</p></div>
     <div class="img-grid">
       <!-- 左侧：图片导入 + 自动轴对齐与数字 OCR + 峰表 -->
       <div class="card">
@@ -1082,9 +1111,9 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
         </div>
       </div>
       <div class="card">
-        <div class="card-title"><span class="pill pill-inductive">② i裂解</span><span style="color:var(--muted);font-size:11px;">异裂 · 双头满箭头 2e⁻ →</span></div>
+        <div class="card-title"><span class="pill pill-inductive">② i裂解</span><span style="color:var(--muted);font-size:11px;">电荷诱导 · σ键断裂 · 区分电荷归属</span></div>
         <div style="font-size:12.5px;line-height:1.65;color:#cbd5e1;">
-          成键电子对扑向高电负性杂原子，正电荷留在碳侧形成烃基正离子。<b>官能团竞争差异巨大：</b>卤代烷（Cl/Br/F）缺乏强孤对共振竞争，i裂解为主反应；脂肪醚、脂肪胺由 α裂解主导，i裂解降权为次要/弱竞争。
+          i裂解由电荷位置诱导σ键电子对转移。EI母体可以产生偶电子碳侧正离子和中性自由基。<b>不限于 C–杂原子直接单键：</b>还可见羰基 C–Cα 的电荷反向路径（区别于保留酰基正电的α裂解）、醛/酮 Cα–Cβ 诱导裂解（不发生麦氏γ-H迁移）。仅展示真实可分割的σ键，不将环内开键、C=O双键或任意质量差当成此类断裂。<br/>普通脂肪族单键沿用旧经验权重；羰基反向α、醛/酮β和非典型σ键在真实结构条件下赋保守分级经验权重。取代度及局部可能稳定作用只用于有限档位；未经过实验峰强标定。新增权重仅参与经验谱形，不另加独立机理奖励。各路径可竞争，不是必然反应。
         </div>
       </div>
       <div class="card">
@@ -1137,8 +1166,8 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
               </tr>
               <tr>
                 <td><b>i裂解的官能团竞争</b></td>
-                <td class="mono">卤代烷: 75–100% (主反应)<br/>脂肪醚: 次要竞争 (m/z 43≈34%, 29≈28%)<br/>脂肪胺: 弱竞争 (15–26%)</td>
-                <td>卤代烷常有较明显的 i裂解，脂肪醚通常以 α裂解占优势；规则权重不是实测离子比例。</td>
+                <td>普通饱和 C–X/O/N/S 单键：沿用旧经验权重<br/>羰基反向α：4–32；醛β：8–36；酮β：5–26；非典型σ：5–26（原始经验档，非实测百分比）</td>
+                <td>以真实断键及电荷保留侧区别 i 与 α；与氢重排、二级脱CO或同一名义质量的离子不要混为一谈。理论谱同m/z取最大权重，不叠加候选数。新增 i 经验权重仅参与谱形比较，额外机理奖励仍由此前独立质量位和原权重决定。范围不含环内单键直接分割、未知高价硫/过氧物专属反应。<br/>机理参考：<a href="https://mlsu.ac.in/econtents/231_spectroscopy%20by%20Pavia.pdf#page=466" target="_blank" rel="noopener noreferrer">Pavia §8.8 D/P/Q</a>；<a href="https://chemistry.miamioh.edu/gung/CHM526/pdfs/Mass-fragmentation.pdf#page=18" target="_blank" rel="noopener noreferrer">Miami University 质谱讲义</a>。</td>
               </tr>
               <tr>
                 <td><b>氧鎓离子二级脱烯烃</b></td>
@@ -1675,6 +1704,7 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
     // nominal bins use the maximum contribution, not a sum of competing hypotheses.
     const peaks=new Map(), mono=new Set(), details=new Map(), strengths=new Map(), cache=new Map();
     for(const f of an.fragments){
+      if(f.unweighted)continue; // position-only suggestions never vote on intensity or scoring
       const base=Number(f[mode]);
       if(!(base>0) || !(f.mz>0))continue;
       let p=[1]; 
@@ -1697,6 +1727,18 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
     }
     return {peaks,mono,details,strengths};
   }
+  // An independent V6 evidence-only view, using the original fragment
+  // intensities before new heuristic i weights entered the normalization.
+  function eiLegacyEvidenceAn7(an){
+    if(!an?.fragments?.some(f=>f.iHeuristicAdded))return an;
+    return {...an,fragments:an.fragments.filter(f=>!f.iHeuristicAdded).map(f=>({
+      ...f,ab:f.eiLegacyNetAb,netAb:f.eiLegacyNetAb,rawNorm:f.eiLegacyRawNorm
+    })).sort((a,b)=>b.netAb-a.netAb||b.mz-a.mz||a.eiLegacyOrder-b.eiLegacyOrder)};
+  }
+  function eiLegacyEvidenceReference7(an,mode='netAb'){
+    const analysis=eiLegacyEvidenceAn7(an);
+    return {analysis,reference:eiReference3(analysis,mode)};
+  }
   function eiScore3(obs,ref,mw){
     let normL=0, normQ=0, normQR=0, dot=0, allI=0, coveredI=0;
     for(const [z,y] of obs){normQ+=z*y;allI+=y;}
@@ -1715,7 +1757,7 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
   function eiAlkylBeta3(mol,adj,fragments,upsert,mw) {
     // One further step only; start from an explicitly located, even-electron alkyl
     // cation produced by i-cleavage. No unrestricted difference-of-masses proposals.
-    const parents=fragments.slice().filter(p=>p.mech==='inductive' && p.parentMz===mw &&
+    const parents=fragments.slice().filter(p=>p.mech==='inductive' && !p.unweighted && !p.iHeuristicAdded && p.parentMz===mw &&
       p.ionType==='EE⁺' && Number.isInteger(p.cId));
     for(const p of parents) {
       const ids=new Set(p.keepIds), root=p.cId;
@@ -1747,6 +1789,201 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
             subtitle:'二级：m/z '+p.mz+' → '+z+' + '+lc.formula,
             reason:'候选 β 断裂：在已定位的脂肪族烷基正离子上断开 β–γ 键，原正电碳与 β 碳形成双键；烯烃以闭壳层中性分子离去，γ 碳携带正电。子离子、丢失中性体均由母离子实际原子划分；强度仅为教学权重，非已证实通道。'});
           if(f.sources)f.sources.forEach(t=>{if(t.parentMz===p.mz)t.parentId=p.id});
+        }
+      }
+    }
+  }
+
+  // EI i cleavage: a verified atom partition, not a peak-height prediction.
+  function eiInductive5(mol,adj,allIds,mw,upsert) {
+    const A=mol.atoms,Z={H:1,C:6,N:7,O:8,F:9,S:16,Cl:17,Br:35,I:53};
+    // The supported source is a neutral, closed-shell conventional structure.
+    // Net-neutral zwitterions are not the same as uncharged atoms at the ionization site.
+    if(A.some(a=>a.charge||!(a.el in Z))||A.reduce((z,a)=>z+Z[a.el],0)%2)return;
+    const el=i=>A[i].el, val=i=>adj[i].reduce((n,e)=>n+e.bond.order,0);
+    const single=b=>b&&b.order===1&&!b.aromatic&&!b.isH;
+    const sig=e=>e.bond.order===1&&!e.bond.aromatic;
+    const bridge=b=>single(b)&&!b.isRingBond;
+    const sat=i=>el(i)==='C'&&!A[i].aromatic&&val(i)===4&&adj[i].every(sig);
+    const aryl=i=>el(i)==='C'&&A[i].aromatic&&adj[i].length===3&&
+      adj[i].filter(e=>e.bond.aromatic).length===2&&adj[i].filter(e=>!e.bond.aromatic&&sig(e)).length===1;
+    const acylO=i=>el(i)==='C'&&!A[i].aromatic&&val(i)===4&&adj[i].length===3?
+      adj[i].find(e=>el(e.to)==='O'&&!A[e.to].aromatic&&adj[e.to].length===1&&e.bond.order===2&&!e.bond.aromatic):null;
+    const rootKind=(i,b)=>{
+      if(!bridge(b)||el(i)!=='C')return null;
+      if(sat(i))return 'alkyl';
+      if(aryl(i))return 'aryl';
+      if(!A[i].aromatic&&val(i)===4&&acylO(i))return 'acyl';
+      // Formal sigma separation at a vinyl/alkynyl carbon is not a normal alkyl ion.
+      if(!A[i].aromatic&&val(i)===4&&adj[i].some(e=>!e.bond.aromatic&&e.bond.order>1)&&adj[i].every(e=>!e.bond.aromatic))return 'pi';
+      return null;
+    };
+    const C_H=i=>adj[i].every(e=>['C','H'].includes(el(e.to))&&sig(e));
+    const hal=new Set(['F','Cl','Br','I']);
+    const hetKind=i=>{
+      const a=A[i], ns=adj[i];
+      if(a.aromatic)return null;
+      if(hal.has(a.el)&&ns.length===1&&val(i)===1&&sig(ns[0]))return 'hal';
+      if(a.el==='O'&&ns.length===2&&val(i)===2&&C_H(i)){
+        if(ns.some(e=>acylO(e.to)))return ns.some(e=>el(e.to)==='H')?'acid':'ester';
+        return ns.some(e=>el(e.to)==='H')?'alcohol':'ether';
+      }
+      if(a.el==='N'&&val(i)===3&&ns.length===3&&C_H(i))
+        return ns.some(e=>acylO(e.to))?'amide':'amine';
+      if(a.el==='N'&&val(i)===3&&ns.length===2&&ns.every(e=>['C','H'].includes(el(e.to))&&!e.bond.aromatic)&&
+        ns.some(e=>el(e.to)==='C'&&e.bond.order===2))return 'imine';
+      if(a.el==='S'&&val(i)===2&&ns.length===2&&C_H(i))return ns.some(e=>el(e.to)==='H')?'thiol':ns.some(e=>acylO(e.to))?'thioester':'sulfide';
+      // Peroxide, unusual heteroatom connectivity and high-valence sulfur have no
+      // generic validated sigma rule here. Do not extrapolate a strong alkyl peak.
+      return null;
+    };
+    const carbonylKind=(i,o)=>{
+      const other=adj[i].filter(e=>e.to!==o);
+      if(other.length!==2||!other.every(sig))return null;
+      const cs=other.filter(e=>el(e.to)==='C');
+      if(cs.length===2)return 'ketone';
+      if(cs.length!==1)return null;
+      const t=other.find(e=>el(e.to)!=='C').to;
+      if(el(t)==='H')return 'aldehyde';
+      const k=hetKind(t);
+      if(['acid','ester','amide','thioester','hal'].includes(k))return k==='hal'?'acylhalide':k;
+      return null;
+    };
+    const labels={hal:'卤代烃',alcohol:'醇',ether:'醚',amine:'胺',sulfide:'硫醚',thiol:'硫醇',
+      acid:'羧酸',ester:'酯/酰氧基',amide:'酰胺',thioester:'硫代酯',imine:'亚胺',
+      aldehyde:'醛',ketone:'酮',acylhalide:'酰卤'};
+    // Conservative empirical priors on the same 1–100 raw-weight scale as
+    // the older rules. No reference spectra, kinetic rate, or fit is implied.
+    function iExtraWeight(cls,k,meta,c,ks,b) {
+      const f=meta.iFamily;
+      const retained=adj[c].filter(e=>e.bond.id!==b.id&&ks.has(e.to));
+      const degree=Math.min(3,retained.filter(e=>el(e.to)==='C').length);
+      // A neighbouring π system or a retained directly bound O/N/S can
+      // stabilize a saturated cation. Only a modest discrete bonus, not a
+      // claim of a computed resonance energy or an experimental branching ratio.
+      const donor=k==='alkyl'&&retained.some(e=>sig(e)&&(
+        ['O','N','S'].includes(el(e.to))||
+        (el(e.to)==='C'&&(A[e.to].aromatic||adj[e.to].some(x=>x.to!==c&&ks.has(x.to)&&el(x.to)==='C'&&(x.bond.order>1||x.bond.aromatic))))
+      ));
+      let base=0,extra=0,cap=0,why='';
+      if(cls==='carbonyl_alpha'){
+        if(k==='aryl'){base=8;cap=8;why='芳基正离子高能竞争，保守弱档';}
+        else if(k==='acyl'){base=12;cap=12;why='保留酰基正离子，保守低档';}
+        else if(k==='alkyl'){
+          const simple=['aldehyde','ketone'].includes(f);
+          base=(simple?[6,12,20,28]:[4,8,14,20])[degree];extra=donor?4:0;cap=simple?32:24;
+          why='羰基邻键反向电荷保留；酰基α通常有竞争优势，按保留碳端取代度低估';
+        }
+      }else if(cls==='carbonyl_beta'&&k==='alkyl'){
+        const alde=f==='aldehyde';
+        base=(alde?[8,18,26,34]:[5,10,16,22])[degree];extra=donor?4:0;cap=alde?36:26;
+        why=alde?'脂肪醛β诱导候选相对明确，按保留β碳端取代度分级':'酮β诱导竞争较不普遍，采用比醛更弱的经验档';
+      }else if(cls==='sigma_acyl'){
+        base=({acid:14,ester:18,amide:12,thioester:14,hal:26})[f]||12;cap=base;
+        why='酰基正离子可能稳定但常与同质量α路径竞争，不当作额外实测产额';
+      }else if(cls==='sigma_pi'){
+        base=k==='aryl'?(f==='hal'?10:8):5;cap=base;
+        why='芳环外或π碳端σ断裂的经验弱竞争，不套饱和烃正离子强档';
+      }else if(cls==='sigma_other'&&k==='alkyl'){
+        base=[5,9,14,20][degree];extra=donor?3:0;cap=23;
+        why='酯烷氧端/酰胺/亚胺/硫代酯等非普通脂肪醚候选，按较弱取代度分级';
+      }
+      const value=Math.min(cap,base+extra);
+      if(!(value>0))return null;
+      return {value,base,extra:value-base,degree,stabilized:donor,reason:why};
+    }
+    const seen=new Set();
+    function add(c,r,b,iClass,tag,weight,why,meta={}) {
+      const k=rootKind(c,b);
+      if(!k||!bridge(b)||!((b.a===c&&b.b===r)||(b.b===c&&b.a===r)))return;
+      // Exact connected components and one severed bridge, no hidden atom/H transfer.
+      const keep=bfsComp(c,new Set([b.id]),adj), lost=bfsComp(r,new Set([b.id]),adj);
+      const ks=new Set(keep),ls=new Set(lost);
+      if(ks.size!==keep.length||ls.size!==lost.length||keep.length+lost.length!==allIds.length||
+        keep.some(i=>ls.has(i))||!allIds.every(i=>ks.has(i)||ls.has(i)))return;
+      if(mol.bonds.filter(x=>ks.has(x.a)!==ks.has(x.b)).length!==1)return;
+      const mz=massOf(A,keep),lm=massOf(A,lost),kf=formulaOf(A,keep).formula,lf=formulaOf(A,lost).formula;
+      if(mz<15||lm<15||mz+lm!==mw)return;
+      if((keep.reduce((n,i)=>n+Z[el(i)],0)-1)%2!==0||lost.reduce((n,i)=>n+Z[el(i)],0)%2!==1)return;
+      // Local charge/radical valence witness: C loses one sigma bond, its three
+      // remaining bond orders support an EE carbon cation. Aryl uses the validated
+      // two aromatic bond / one exocyclic sigma topology (not raw aromatic order=1).
+      if(k!=='aryl'&&adj[c].filter(e=>e.bond.id!==b.id).reduce((n,e)=>n+e.bond.order,0)!==3)return;
+      if(el(r)==='C'&&(A[r].aromatic||val(r)!==4))return;
+      if(el(r)!=='C'&&!hetKind(r))return;
+      // Every physical path is retained; equal nominal bins are aggregated by max
+      // in eiReference3, never by number of possible pathways or their sum.
+      const path=iClass+'_'+b.id+'_'+c;
+      if(seen.has(path))return;seen.add(path);
+      const iHeuristicAdded=iClass!=='sigma_alkyl';
+      const empirical=iHeuristicAdded?iExtraWeight(iClass,k,meta,c,ks,b):null;
+      if(iHeuristicAdded){if(!empirical)return;weight=empirical.value;}
+      if(!(Number.isFinite(weight)&&weight>0))return;
+      const unweighted=false;
+      upsert({
+        id:'i5_'+path,mz,formula:kf,ionType:'EE⁺',mech:'inductive',channel:'i5_'+path,
+        iClass,subTag:tag,ab:weight,rawAb:weight,unweighted,iHeuristicAdded,iWeightRule:empirical,
+        lostMass:lm,lostFormula:lf,parentMz:mw,parentIds:[...allIds],parentIonType:'OE⁺•',lossKind:'radical',
+        keepIds:keep,lostIds:lost,brokenBondIds:[b.id],cId:c,chargeAtomId:c,radicalAtomId:r,
+        schematic:!(iClass==='sigma_alkyl'&&!unweighted&&['hal','ether','alcohol','amine','sulfide','thiol'].includes(meta.iFamily)),...meta,
+        title:'m/z '+mz+' · ['+kf+']⁺',
+        subtitle:'M⁺•('+mw+') → '+kf+'⁺ ('+mz+') + '+lf+'• ('+lm+')',
+        reason:why+'；母体一条真实σ键断裂，生成偶电子正离子与奇电子中性自由基，原子、标称质量和电子奇偶守恒。'
+          +(iHeuristicAdded?empirical.reason+'。原始经验档 '+empirical.base+(empirical.extra?'，局部可能稳定加 '+empirical.extra:'')+' → '+weight+'；仅供经验峰形预测，未经实测标定；不作为额外机理证据奖励或二级预测起点。':'相对强度沿用旧版同类脂肪族单键经验权重，不是实测值或反应概率，不能断言为基峰。')
+      });
+    }
+    // 1. Polar C–heteroatom sigma bond. Decouple the true functional family
+    // from unsupported legacy ether-like weights: an ester alkoxy cleavage is
+    // not ordinary ether cleavage, even if the retained carbon is saturated.
+    for(const b of mol.bonds){
+      if(!bridge(b))continue;
+      const c=el(b.a)==='C'?b.a:el(b.b)==='C'?b.b:null;
+      if(c===null)continue;
+      const r=b.a===c?b.b:b.a, hk=hetKind(r), rk=rootKind(c,b);
+      if(!hk||!rk)continue;
+      // Explicitly cover aryl-ether/aryl-halogen exocyclic sigma only;
+      // phenols, aryl amines and other aryl ions are not assumed by this rule.
+      if(rk==='aryl'&&!['ether','hal'].includes(hk))continue;
+      let weight=0,cls='sigma_other',tag=labels[hk]+'·经验候选';
+      const keep=bfsComp(c,new Set([b.id]),adj),ks=new Set(keep);
+      const nC=keep.filter(i=>el(i)==='C').length,cDeg=adj[c].filter(e=>ks.has(e.to)&&el(e.to)==='C').length;
+      if(rk==='acyl'){
+        cls='sigma_acyl';tag='酰基σ·经验候选';
+      }else if(rk==='pi'||rk==='aryl'){
+        cls='sigma_pi';tag=(rk==='aryl'?'芳环外σ':'π碳端σ')+'·经验候选';
+      }else if(['hal','ether','alcohol','amine','sulfide','thiol'].includes(hk)){
+        cls='sigma_alkyl';tag=labels[hk]+'·经验权重';
+        if(hk==='hal')weight=cDeg>=2?98:88;
+        else if(hk==='ether'){const mz=massOf(A,keep);weight=nC===1?8:mz===43?22:mz===29?18:Math.min(28,16+nC*2);}
+        else if(hk==='amine')weight=cDeg>=2?24:15;
+        else weight=cDeg>=2?36:18;
+      }
+      const why=(rk==='acyl'?'酰基C–'+el(r)+' σ键的电子对向杂原子一侧，酰基侧保留正电；可与同产物α路径竞争，非普通烷基离子':
+        rk==='aryl'||rk==='pi'?'环外或非芳香π碳端的σ键候选；仅切单键，正离子根为'+(rk==='aryl'?'芳基':'烯/炔基')+'碳，不套用饱和烷基权重':
+        labels[hk]+'的C–'+el(r)+' σ键电荷诱导候选：电子对归向杂原子一侧，正电荷保留在碳侧；若保留片含其他官能团，不能统称纯烃基正离子');
+      add(c,r,b,cls,tag,weight,why,{hetId:r,iFamily:hk,iRootKind:rk});
+    }
+    // 2. Carbonyl charge-site initiation: the carbonyl resonance representation
+    // permits charge retention on the complementary C side of C(=O)–C_alpha.
+    // 3. Aldehyde/ketone beta cleavage: actual C_alpha–C_beta separation,
+    // without the H transfer of the McLafferty rearrangement.
+    for(const co of A){
+      const ox=acylO(co.id);
+      if(!ox)continue;
+      const family=carbonylKind(co.id,ox.to);
+      if(!family)continue;
+      for(const ae of adj[co.id].filter(e=>el(e.to)==='C'&&bridge(e.bond))){
+        const a=ae.to,rk=rootKind(a,ae.bond);
+        if(rk==='alkyl'||rk==='acyl'||(rk==='aryl'&&['aldehyde','ketone'].includes(family))){
+          add(a,co.id,ae.bond,'carbonyl_alpha','羰基反向α·经验候选',0,
+            labels[family]+'的C(=O)–Cα σ键电荷诱导候选（与保留酰基正电的α裂解不同）：碳侧保留正电，羰基侧为中性酰基自由基；不切C=O，不等同先形成酰基离子再脱CO',
+            {iFamily:family,iRootKind:rk,carbonylCId:co.id,carbonylOId:ox.to,alphaId:a});
+        }
+        if(!['aldehyde','ketone'].includes(family)||!sat(a)||co.isRingAtom||A[a].isRingAtom)continue;
+        for(const be of adj[a].filter(e=>e.to!==co.id&&el(e.to)==='C'&&bridge(e.bond)&&sat(e.to))){
+          add(be.to,a,be.bond,'carbonyl_beta','羰基β·经验候选',0,
+            labels[family]+'的Cα–Cβ σ键电荷诱导候选：β碳侧保留正电，α碳侧为含羰基自由基；没有γ氢迁移或中性烯烃脱去，不是麦氏重排。酮类此竞争路径不宜泛化为主要反应',
+            {iFamily:family,iRootKind:'alkyl',carbonylCId:co.id,carbonylOId:ox.to,alphaId:a,betaId:be.to});
         }
       }
     }
@@ -2081,46 +2318,8 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
       });
     });
 
-    // ---------- 4. i裂解 按官能团合理降权 ----------
-    const enSet = new Set(['Cl','Br','F','I','O','N','S']);
-    mol.bonds.forEach(b => {
-      if (b.isH || b.order !== 1) return;
-      const a = mol.atoms[b.a], bt = mol.atoms[b.b];
-      let het = null, c = null;
-      if (enSet.has(a.el) && bt.el === 'C') { het = a; c = bt; }
-      else if (enSet.has(bt.el) && a.el === 'C') { het = bt; c = a; }
-      if (!het || !c || c.aromatic) return;
-
-      const keep = bfsComp(c.id, new Set([b.id]), adj);
-      const lost = allIds.filter(id => !keep.includes(id));
-      const { formula: kf } = formulaOf(mol.atoms, keep), { formula: lf } = formulaOf(mol.atoms, lost);
-      const mz = massOf(mol.atoms, keep), lm = mw - mz;
-      if (mz < 15 || lm < 15) return;
-
-      const isHal = ['Cl','Br','F','I'].includes(het.el);
-      const isEther = het.el === 'O' && adj[het.id].filter(e => mol.atoms[e.to].el === 'C').length >= 2;
-      const isAmine = het.el === 'N';
-      const cCnt = keep.filter(id => mol.atoms[id].el === 'C').length;
-      const cDeg = adj[c.id].filter(e => keep.includes(e.to) && mol.atoms[e.to].el === 'C').length;
-
-      let ab = 26, subTag = '次要竞争';
-      if (isHal) { ab = cDeg >= 2 ? 98 : 88; subTag = '主反应'; }
-      else if (isEther) {
-        if (cCnt === 1) { ab = 8; subTag = '弱竞争'; }
-        else if (mz === 43) { ab = 22; subTag = '次要竞争'; }
-        else if (mz === 29) { ab = 18; subTag = '次要竞争'; }
-        else { ab = Math.min(28, 16 + cCnt * 2); subTag = '次要竞争'; }
-      } else if (isAmine) { ab = cDeg >= 2 ? 24 : 15; subTag = '弱竞争'; }
-      else { ab = cDeg >= 2 ? 36 : 18; subTag = '次要竞争'; }
-
-      upsert({
-        id: `ind_${mz}_${b.id}`, mz, formula: kf, ionType: 'EE⁺', mech: 'inductive', channel: 'std',
-        subTag, ab, rawAb: ab, lostMass: lm, lostFormula: lf, parentMz: mw,
-        keepIds: keep, lostIds: lost, brokenBondIds: [b.id], hetId: het.id, cId: c.id,
-        title: `m/z ${mz} · [${kf}]⁺`, subtitle: `M⁺•(${mw}) → i裂解异裂失 •${lf}(-${lm})`,
-        reason: `异裂（双头满箭头 2e⁻ →）：成键电子对扑向 ${het.el}，正电荷跳转至碳侧 [${kf}]⁺。${isHal?'卤代烷无强孤对共振竞争，i裂解为主反应。':isEther?'脂肪醚由 α裂解氧鎓离子主导，i裂解已降权为次要竞争。':'该杂原子 α裂解主导，i裂解已显著降权。'}`
-      });
-    });
+    // ---------- 4. i裂解：实际σ断键、正电荷归属与未标定路径 ----------
+    eiInductive5(mol,adj,allIds,mw,upsert);
 
     // ---------- 5. 小分子脱离 (H₂O / HX) ----------
     mol.atoms.forEach(x => {
@@ -2431,7 +2630,13 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
     // 分别归一化 netAb 与 rawNorm
     const maxNet = Math.max(1, ...fragments.map(f => f.ab));
     const maxRaw = Math.max(1, ...fragments.map(f => f.rawAb || f.ab));
-    fragments.forEach(f => {
+    const legacyWeighted=fragments.filter(f=>!f.iHeuristicAdded&&!f.unweighted);
+    const legacyMaxNet=Math.max(1,...legacyWeighted.map(f=>f.ab)),legacyMaxRaw=Math.max(1,...legacyWeighted.map(f=>f.rawAb||f.ab));
+    fragments.forEach((f,order) => {
+      f.eiLegacyOrder=order;
+      f.eiLegacyNetAb=f.iHeuristicAdded||f.unweighted?0:Math.max(1,Math.round(f.ab/legacyMaxNet*100));
+      f.eiLegacyRawNorm=f.iHeuristicAdded||f.unweighted?0:Math.max(1,Math.round((f.rawAb||f.ab)/legacyMaxRaw*100));
+      if(f.unweighted){f.netAb=0; f.rawNorm=0; f.ab=0; return;}
       f.netAb = Math.max(1, Math.round((f.ab / maxNet) * 100));
       f.rawNorm = Math.max(1, Math.round(((f.rawAb || f.ab) / maxRaw) * 100));
       f.ab = f.netAb;
@@ -2447,6 +2652,186 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
   /* =========================================================
    * 5. 防重叠 3D 布局求解器（标准正交机位 + 平面六元环外部求解）
    * ========================================================= */
+  const EI_CAL6_MODEL = {"version":"ei-cal6-maxpool-1","baselineHash":"3a1c4268f81da3627d3d0738d8c8090c7f107270129db6a435bcfa7906c1a4a3","runtimeHash":"2ddea03a5b1d3933c7007e727134a72b82f66b34fb2f6a1be833359cae69ad50","featureNames":["legacy_log","prior_missing","mz_fraction","loss_fraction","keep_C","keep_hetero","keep_H_per_C","even_electron","secondary","breaks","site_degree","site_unknown","M_C","M_DBE","M_hetero","M_aromatic","M_branch","M_rings","frag_C","frag_DBE","frag_aromatic","frag_branch","frag_rings","M_H_per_C","small_mass","group:M","group:alpha_carbonyl","group:alpha_oxygen","group:alpha_nitrogen","group:alpha_other","group:mc_A","group:mc_B","group:i_sigma_alkyl","group:i_sigma_acyl","group:i_sigma_pi","group:i_sigma_other","group:i_carbonyl_alpha","group:i_carbonyl_beta","group:neutral_co","group:neutral_water","group:neutral_hx","group:neutral_ox_alkene","group:neutral_alkyl_beta","group:neutral_other","group:hc_sigma","group:hc_ally","group:hc_prop","group:hc_ring","group:hc_aryl","group:ns_other","group:other","family:aldehyde:M","family:aldehyde:alpha","family:aldehyde:mc","family:aldehyde:inductive","family:aldehyde:secondary","family:aldehyde:other","family:ketone:M","family:ketone:alpha","family:ketone:mc","family:ketone:inductive","family:ketone:secondary","family:ketone:other","family:acid:M","family:acid:alpha","family:acid:mc","family:acid:inductive","family:acid:secondary","family:acid:other","family:ester:M","family:ester:alpha","family:ester:mc","family:ester:inductive","family:ester:secondary","family:ester:other","family:alcohol:M","family:alcohol:alpha","family:alcohol:mc","family:alcohol:inductive","family:alcohol:secondary","family:alcohol:other","family:ether:M","family:ether:alpha","family:ether:mc","family:ether:inductive","family:ether:secondary","family:ether:other","family:hydrocarbon:M","family:hydrocarbon:alpha","family:hydrocarbon:mc","family:hydrocarbon:inductive","family:hydrocarbon:secondary","family:hydrocarbon:other","family:nitrogen:M","family:nitrogen:alpha","family:nitrogen:mc","family:nitrogen:inductive","family:nitrogen:secondary","family:nitrogen:other","family:halogen:M","family:halogen:alpha","family:halogen:mc","family:halogen:inductive","family:halogen:secondary","family:halogen:other","family:sulfur:M","family:sulfur:alpha","family:sulfur:mc","family:sulfur:inductive","family:sulfur:secondary","family:sulfur:other","family:multi:M","family:multi:alpha","family:multi:mc","family:multi:inductive","family:multi:secondary","family:multi:other","family:other:M","family:other:alpha","family:other:mc","family:other:inductive","family:other:secondary","family:other:other"],"supportedGroups":[],"groupSupport":{"M":{"present":0,"positive":0,"exclusiveMassGroup":0},"alpha_carbonyl":{"present":0,"positive":0,"exclusiveMassGroup":0},"alpha_oxygen":{"present":0,"positive":0,"exclusiveMassGroup":0},"alpha_nitrogen":{"present":0,"positive":0,"exclusiveMassGroup":0},"alpha_other":{"present":0,"positive":0,"exclusiveMassGroup":0},"mc_A":{"present":0,"positive":0,"exclusiveMassGroup":0},"mc_B":{"present":0,"positive":0,"exclusiveMassGroup":0},"i_sigma_alkyl":{"present":0,"positive":0,"exclusiveMassGroup":0},"i_sigma_acyl":{"present":0,"positive":0,"exclusiveMassGroup":0},"i_sigma_pi":{"present":0,"positive":0,"exclusiveMassGroup":0},"i_sigma_other":{"present":0,"positive":0,"exclusiveMassGroup":0},"i_carbonyl_alpha":{"present":0,"positive":0,"exclusiveMassGroup":0},"i_carbonyl_beta":{"present":0,"positive":0,"exclusiveMassGroup":0},"neutral_co":{"present":0,"positive":0,"exclusiveMassGroup":0},"neutral_water":{"present":0,"positive":0,"exclusiveMassGroup":0},"neutral_hx":{"present":0,"positive":0,"exclusiveMassGroup":0},"neutral_ox_alkene":{"present":0,"positive":0,"exclusiveMassGroup":0},"neutral_alkyl_beta":{"present":0,"positive":0,"exclusiveMassGroup":0},"neutral_other":{"present":0,"positive":0,"exclusiveMassGroup":0},"hc_sigma":{"present":0,"positive":0,"exclusiveMassGroup":0},"hc_ally":{"present":0,"positive":0,"exclusiveMassGroup":0},"hc_prop":{"present":0,"positive":0,"exclusiveMassGroup":0},"hc_ring":{"present":0,"positive":0,"exclusiveMassGroup":0},"hc_aryl":{"present":0,"positive":0,"exclusiveMassGroup":0},"ns_other":{"present":0,"positive":0,"exclusiveMassGroup":0},"other":{"present":0,"positive":0,"exclusiveMassGroup":0}},"domain":{},"trainCount":128,"validationCount":19,"fitCount":0,"validationDomainCount":0,"fitPolicy":{"minTrain":30,"minFit":25,"minDomainValidation":5,"MgroupMinPresentPositive":[15,5],"newIgroupMinPresentPositiveExclusive":[12,6,4],"otherGroupMinPresentPositiveExclusive":[8,4,2],"domainMinStructures":5,"domainMinValidation":2,"descriptorPolicy":"exact seen C/O/N/S/X/DBE/aromatic tuple per family+profile","scanPolicy":"only explicit acquisition ranges; common intersection per profile/family; normalize measured and predicted maxima within that window; no strengths elsewhere","ridge":0.025,"weightPositive":"1+sqrt(relative/100)","knownRangeCensorWeight":0.2,"censorUpper":1.0,"aggregation":"max log-score of possible paths and isotope ratios per nominal bin; then max normalization across bins including M"},"status":"unavailable","reason":"实测结构、可拟合质量或独立验证覆盖不足，未发布校准权重","trainingDataKind":"lawful-real-EI-70eV","modelId":"7d4663830b106b7bf3c6cfebf76d36c350c92488bdf3fc695c8060e55835cd84"};
+// V6 nominal EI calibration runtime. Learned estimates apply to mass bins, not
+// measured yields of individually resolved reaction pathways. No API/network.
+const EI_CAL6_VERSION='ei-cal6-maxpool-1';
+const EI_CAL6_GROUPS=['M','alpha_carbonyl','alpha_oxygen','alpha_nitrogen','alpha_other','mc_A','mc_B',
+  'i_sigma_alkyl','i_sigma_acyl','i_sigma_pi','i_sigma_other','i_carbonyl_alpha','i_carbonyl_beta',
+  'neutral_co','neutral_water','neutral_hx','neutral_ox_alkene','neutral_alkyl_beta','neutral_other',
+  'hc_sigma','hc_ally','hc_prop','hc_ring','hc_aryl','ns_other','other'];
+const EI_CAL6_FAMILIES=['aldehyde','ketone','acid','ester','alcohol','ether','hydrocarbon','nitrogen','halogen','sulfur','multi','other'];
+const EI_CAL6_CONTS=['legacy_log','prior_missing','mz_fraction','loss_fraction','keep_C','keep_hetero','keep_H_per_C',
+  'even_electron','secondary','breaks','site_degree','site_unknown','M_C','M_DBE','M_hetero','M_aromatic','M_branch','M_rings',
+  'frag_C','frag_DBE','frag_aromatic','frag_branch','frag_rings','M_H_per_C','small_mass'];
+const EI_CAL6_FEATURES=[...EI_CAL6_CONTS,...EI_CAL6_GROUPS.map(g=>'group:'+g),
+  ...EI_CAL6_FAMILIES.flatMap(f=>['M','alpha','mc','inductive','secondary','other'].map(k=>'family:'+f+':'+k))];
+const eiCal6Mass=(an,ids)=>massOf(an.mol.atoms,ids);
+function eiCal6Parent(an) {
+  const mol=an.mol,A=mol.atoms,adj=buildAdj(mol),cnt=an.cnt;
+  const isCO=i=>A[i].el==='C'&&!A[i].aromatic&&adj[i].some(e=>e.bond.order===2&&!e.bond.aromatic&&A[e.to].el==='O');
+  const families=new Set();
+  for(const a of A){
+    if(isCO(a.id)){
+      const ns=adj[a.id].filter(e=>e.bond.order===1&&!e.bond.aromatic),els=ns.map(e=>A[e.to].el);
+      if(els.includes('N'))families.add('nitrogen');
+      else if(els.some(e=>['F','Cl','Br','I'].includes(e)))families.add('halogen');
+      else if(els.includes('S'))families.add('sulfur');
+      else if(els.includes('O')){
+        const other=ns.find(e=>A[e.to].el==='O');
+        families.add(adj[other.to].some(e=>A[e.to].el==='H')?'acid':'ester');
+      }else if(els.includes('H'))families.add('aldehyde');
+      else if(els.length===2&&els.every(e=>e==='C'))families.add('ketone');
+      else families.add('other');
+    }
+    if(a.el==='O'&&adj[a.id].length===2&&adj[a.id].every(e=>e.bond.order===1&&!e.bond.aromatic)&&
+      !adj[a.id].some(e=>isCO(e.to))){
+      if(adj[a.id].some(e=>A[e.to].el==='H')&&adj[a.id].some(e=>A[e.to].el==='C'))families.add('alcohol');
+      else if(adj[a.id].every(e=>A[e.to].el==='C'))families.add('ether');
+      else families.add('other');
+    }
+  }
+  if(cnt.N)families.add('nitrogen');
+  if(cnt.S)families.add('sulfur');
+  if((cnt.F||0)+(cnt.Cl||0)+(cnt.Br||0)+(cnt.I||0))families.add('halogen');
+  if(!families.size)families.add(cnt.O?'other':'hydrocarbon');
+  // Treat ordinary single functional-family molecules as one group.
+  const family=families.size===1?[...families][0]:'multi';
+  const C=cnt.C||0,H=cnt.H||0,O=cnt.O||0,N=cnt.N||0,S=cnt.S||0,X=(cnt.F||0)+(cnt.Cl||0)+(cnt.Br||0)+(cnt.I||0);
+  const branch=A.filter(a=>a.el==='C'&&adj[a.id].filter(e=>A[e.to].el==='C').length>=3).length;
+  const aromatic=A.some(a=>a.aromatic)?1:0,rings=Math.min(6,A.filter(a=>a.isRingAtom).length/3),dbe=Number(an.unsat)||0;
+  const profile=['C','H','O','N','S','F','Cl','Br','I'].filter(e=>cnt[e]>0).join('-');
+  return {family,C,H,O,N,S,X,branch,aromatic,rings,dbe,profile,adj};
+}
+function eiCal6Group(f,an){
+  if(!f)return 'M';
+  if(f.mech==='alpha'){
+    if(String(f.id).startsWith('alpha_co_'))return 'alpha_carbonyl';
+    const pi=[f.piA,f.piB].map(i=>an.mol.atoms[i]?.el);
+    if(pi.includes('N')||/amine|胺|亚胺/.test(f.id+' '+f.subtitle))return 'alpha_nitrogen';
+    if(pi.includes('O')||/ether|alcohol|醚|醇/.test(f.id+' '+f.subtitle))return 'alpha_oxygen';
+    return 'alpha_other';
+  }
+  if(f.mech==='mclafferty')return 'mc_A';
+  if(f.mech==='mc_rev')return 'mc_B';
+  if(f.mech==='inductive'){
+    const g='i_'+f.iClass;return EI_CAL6_GROUPS.includes(g)?g:'i_sigma_other';
+  }
+  const ch=String(f.channel||''),id=String(f.id||'');
+  if(ch==='ox_sec')return 'neutral_ox_alkene';
+  if(ch.startsWith('alkyl_beta_'))return 'neutral_alkyl_beta';
+  if(id.startsWith('neu_co_'))return 'neutral_co';
+  if(id.startsWith('neu_h2o_'))return 'neutral_water';
+  if(id.startsWith('neu_hx_'))return 'neutral_hx';
+  if(/^ns/.test(ch)||/^ns/.test(f.mech))return 'ns_other';
+  if(ch==='hc_sat'||f.mech==='hcSigma')return 'hc_sigma';
+  if(ch==='hc_ally')return 'hc_ally';
+  if(ch==='hc_prop')return 'hc_prop';
+  if(f.mech==='ring'||f.mech==='hcCycle'||ch==='hc_ringPair'||ch==='hc_rda')return 'hc_ring';
+  if(f.mech==='hcAryl'||/^hc_bz/.test(ch))return 'hc_aryl';
+  if(f.mech==='neutral')return 'neutral_other';
+  return 'other';
+}
+function eiCal6Kind(g,secondary){
+  if(g==='M')return 'M';
+  if(secondary)return 'secondary';
+  if(g.startsWith('alpha_'))return 'alpha';
+  if(g.startsWith('mc_'))return 'mc';
+  if(g.startsWith('i_'))return 'inductive';
+  return 'other';
+}
+function eiCal6FeatureRow(an,p,f) {
+  const isM=!f, group=eiCal6Group(f,an);
+  const ids=isM?an.mol.atoms.map(a=>a.id):f.keepIds;
+  if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||ids.some(i=>!an.mol.atoms[i]))return null;
+  const mz=isM?an.mw:f.mz;
+  if(!Number.isInteger(mz)||mz<1||mz>an.mw||eiCal6Mass(an,ids)!==mz)return null;
+  const kc=formulaOf(an.mol.atoms,ids).cnt;
+  const prior=isM||f.unweighted||!(f.netAb>0)?null:Number(f.netAb);
+  const root=isM?null:[f.chargeAtomId,f.cId,f.ringCarbonId,f.piA,f.piB].find(i=>Number.isInteger(i)&&ids.includes(i)&&an.mol.atoms[i]?.el==='C');
+  const sec=!isM&&f.parentMz!==an.mw;
+  if(sec&&(!Number.isInteger(f.parentMz)||f.parentMz<=mz||f.parentMz>=an.mw))return null;
+  const c=k=>kc[k]||0, kh=c('O')+c('N')+c('S')+c('F')+c('Cl')+c('Br')+c('I');
+  const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
+  const mf=an.mw>0?mz/an.mw:0, pm=isM?an.mw:f.parentMz;
+  const degree=root==null?0:p.adj[root].filter(e=>an.mol.atoms[e.to].el==='C'&&ids.includes(e.to)).length;
+  const hpc=clamp(c('H')/Math.max(1,c('C')),0,4)/4;
+  const size=Math.min(p.C,16)/8,dbe=Math.min(p.dbe,8)/4,he=Math.min(p.O+p.N+p.S+p.X,8)/4,branch=Math.min(p.branch,8)/4,ring=p.rings/4;
+  const x={
+    legacy_log:prior===null?0:Math.log(Math.max(.2,prior)/100),
+    prior_missing:prior===null?1:0, mz_fraction:mf, loss_fraction:isM?0:(pm-mz)/Math.max(1,pm),
+    keep_C:Math.min(c('C'),16)/8,keep_hetero:Math.min(kh,8)/4,keep_H_per_C:hpc,
+    even_electron:isM?0:(f.ionType==='EE⁺'?1:0),secondary:sec?1:0,breaks:isM?0:Math.min(3,f.brokenBondIds?.length||0)/2,
+    site_degree:degree/3,site_unknown:root==null&&!isM?1:0,
+    M_C:isM?size:0,M_DBE:isM?dbe:0,M_hetero:isM?he:0,M_aromatic:isM?p.aromatic:0,M_branch:isM?branch:0,M_rings:isM?ring:0,
+    frag_C:isM?0:size,frag_DBE:isM?0:dbe,frag_aromatic:isM?0:p.aromatic,frag_branch:isM?0:branch,frag_rings:isM?0:ring,
+    M_H_per_C:isM?hpc:0,small_mass:Math.max(0,1-Math.min(mz,60)/60)
+  };
+  x['group:'+group]=1;x['family:'+p.family+':'+eiCal6Kind(group,sec)]=1;
+  const env=eiEnvelope3(kc),hi=Math.max(...env);
+  // Fixed theoretical isotope probabilities for a given ion, not extra mechanisms.
+  const isotope=env.map((v,d)=>({d,ratio:v/hi})).filter(v=>v.ratio>=.0001);
+  return {id:isM?'M':f.id,mz,formula:formulaOf(an.mol.atoms,ids).formula,group,isM,secondary:sec,unweighted:!!f?.unweighted,prior,
+    x:EI_CAL6_FEATURES.map(k=>x[k]||0),isotope};
+}
+function eiCal6Features(an){
+  if(!an?.mol||!an.cnt||!Number.isInteger(an.mw)||an.mw<1||an.mol.atoms.some(a=>a.charge))
+    return {valid:false,reason:'中性结构未确定或超出支持范围'};
+  const p=eiCal6Parent(an),rows=[eiCal6FeatureRow(an,p,null),...an.fragments.map(f=>eiCal6FeatureRow(an,p,f))].filter(Boolean);
+  return {valid:rows.some(r=>r.isM),version:EI_CAL6_VERSION,mw:an.mw,formula:an.formula,
+    profile:p.profile,family:p.family,C:p.C,O:p.O,N:p.N,S:p.S,X:p.X,dbe:p.dbe,aromatic:p.aromatic,rows};
+}
+function eiCal6Eligibility(F,model) {
+  if(!model||model.status!=='trained'||model.version!==EI_CAL6_VERSION||
+     !Array.isArray(model.featureNames)||model.featureNames.join('|')!==EI_CAL6_FEATURES.join('|')||
+     !Array.isArray(model.theta)||model.theta.length!==EI_CAL6_FEATURES.length||!model.theta.every(Number.isFinite))
+    return {eligible:false,reason:'尚无匹配且通过数据门槛的实测校准模型'};
+  if(!F?.valid)return {eligible:false,reason:'分子结构不在轻量模型支持范围'};
+  const d=model.domain?.[F.profile+'|'+F.family];
+  if(!d||F.C<d.minC||F.C>d.maxC||F.dbe<d.minDBE||F.dbe>d.maxDBE||!d.oxygen.includes(F.O)||
+     !d.nitrogen.includes(F.N)||!d.sulfur.includes(F.S)||!d.halogen.includes(F.X)||!d.aromatic.includes(F.aromatic)||
+     !d.descriptorTuples?.some(t=>t.length===7&&t.every((v,i)=>v===[F.C,F.O,F.N,F.S,F.X,F.dbe,F.aromatic][i]))||
+     !Number.isFinite(d.scanMin)||!Number.isFinite(d.scanMax)||F.mw<d.scanMin||F.mw>d.scanMax)
+    return {eligible:false,reason:'结构官能团/元素/规模超出实测训练覆盖；不外推校准强度'};
+  return {eligible:true,reason:'结构位于已声明的训练覆盖范围',domain:d};
+}
+function eiCalibratedReference6(an,model){
+  const F=eiCal6Features(an),eligibility=eiCal6Eligibility(F,model);
+  const out={version:EI_CAL6_VERSION,modelId:model?.modelId||null,eligible:eligibility.eligible,reason:eligibility.reason,
+    scanMin:eligibility.domain?.scanMin??null,scanMax:eligibility.domain?.scanMax??null,
+    peaks:new Map(),mono:new Set(),details:new Map(),strengths:new Map(),routes:[],M:{mz:an?.mw||null,predicted:null,calibrated:false},
+    family:F.family||null,profile:F.profile||null,limitations:['监督目标是实测名义质量峰强；同质量不同机理不能用此模型分离出真实分支比。','无结构机理覆盖的实际峰不予凭空补造；超出模型范围的路径保留未标定。','在已声明的实测采集区间内，统一按模型可解释峰的最大估计强度归一；不是反应概率、实验确认或真实动力学模拟。']};
+  if(!eligibility.eligible)return out;
+  const allowed=new Set(model.supportedGroups||[]),scores=[],inRange=m=>m>=out.scanMin&&m<=out.scanMax;
+  for(const r of F.rows){
+    if(!allowed.has(r.group)||!inRange(r.mz)){out.routes.push({id:r.id,mz:r.mz,formula:r.formula,group:r.group,estimated:false,reason:!inRange(r.mz)?'质量位超出可证实采集区间':'该机理族缺乏足够独立训练证据，位置保留'});continue}
+    const log=r.x.reduce((y,v,i)=>y+v*model.theta[i],0);
+    if(!Number.isFinite(log))continue;
+    for(const q of r.isotope)if(inRange(r.mz+q.d))scores.push({r,z:r.mz+q.d,shift:q.d,log:log+Math.log(q.ratio)});
+  }
+  if(!scores.length){out.eligible=false;out.reason='有效机理族在当前分子中无权重预测';return out;}
+  const max=Math.max(...scores.map(v=>v.log)), winners=new Map();let mPred=0;
+  for(const v of scores){
+    const y=100*Math.exp(Math.max(-50,v.log-max));if(y<.5)continue;
+    const prev=winners.get(v.z);
+    out.peaks.set(v.z,Math.max(out.peaks.get(v.z)||0,y));
+    if(!prev||y>prev.y)winners.set(v.z,{y,id:v.r.id});
+    if(!out.details.has(v.z))out.details.set(v.z,[]);
+    out.details.get(v.z).push({id:v.r.id,group:v.r.group,baseMz:v.r.mz,shift:v.shift,weight:y});
+    if(!v.shift){if(v.r.isM)mPred=y;else out.mono.add(v.z);}
+  }
+  for(const r of F.rows.filter(r=>allowed.has(r.group)&&inRange(r.mz))){
+    // Only bin-level prediction is exposed. Competing explanations share the
+    // same estimated bin, never report individual reaction abundance.
+    const y=out.peaks.get(r.mz)||0,source=out.details.get(r.mz)||[];out.strengths.set(r.id,y);
+    out.routes.push({id:r.id,mz:r.mz,formula:r.formula,group:r.group,estimated:true,binIntensity:y,
+      alternativeCount:new Set(source.map(q=>q.id)).size,selectedBasis:winners.get(r.mz)?.id===r.id,
+      reason:'含该解释的名义质量位预测，非该反应路径独立实验丰度'});
+    if(r.isM)out.M={mz:r.mz,predicted:mPred,calibrated:true,binIntensity:y};
+  }
+  return out;
+}
+
   function buildLayout(mol, frag) {
     const N = mol.atoms.length;
     const adj = buildAdj(mol);
@@ -2639,11 +3024,332 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
     return t * t * (3 - 2 * t);
   }
 
+  // I-cleavage visual witness. The fragment records and their weights remain immutable.
+  let activeInductiveAnimation=null;
+  function canPlayActiveFragment(){
+    const f=state.activeFrag;
+    return !!f&&((activeInductiveAnimation&&activeInductiveAnimation.f===f)||(!f.schematic&&f.mech!=='inductive'&&inductiveVisualKind(f)!=='secondary'));
+  }
+  function inductiveVisualKind(f){
+    if(!f||typeof f.channel!=='string')return null;
+    if(f.mech==='inductive'&&f.channel.startsWith('i5_'))return 'primary';
+    if(f.mech==='neutral'&&f.channel.startsWith('alkyl_beta_'))return 'secondary';
+    return null;
+  }
+  function inductiveAnimationWitness(a,f){
+    const kind=inductiveVisualKind(f);
+    if(!kind||!a?.mol)return null;
+    const mol=a.mol,A=mol.atoms,B=mol.bonds,Z={C:6,H:1,N:7,O:8,S:16,F:9,Cl:17,Br:35,I:53};
+    if(![f.parentIds,f.keepIds,f.lostIds,f.brokenBondIds].every(Array.isArray)||f.brokenBondIds.length!==1)return null;
+    const parent=new Set(f.parentIds),keep=new Set(f.keepIds),lost=new Set(f.lostIds);
+    if(!parent.size||!keep.size||!lost.size||parent.size!==f.parentIds.length||keep.size!==f.keepIds.length||lost.size!==f.lostIds.length)return null;
+    if(keep.size+lost.size!==parent.size||[...keep].some(i=>lost.has(i)||!parent.has(i))||[...lost].some(i=>!parent.has(i)))return null;
+    if([...parent].some(i=>!Number.isInteger(i)||!A[i]||A[i].id!==i||!Object.hasOwn(Z,A[i].el)))return null;
+    const cut=B.find(b=>b.id===f.brokenBondIds[0]);
+    if(!cut||cut.order!==1||cut.aromatic||cut.isH||!parent.has(cut.a)||!parent.has(cut.b)||keep.has(cut.a)===keep.has(cut.b))return null;
+    const charge=keep.has(cut.a)?cut.a:cut.b,departing=charge===cut.a?cut.b:cut.a;
+    if(f.chargeAtomId!==charge||A[charge].el!=='C')return null;
+    const parentBonds=B.filter(b=>parent.has(b.a)&&parent.has(b.b));
+    if(parentBonds.filter(b=>keep.has(b.a)!==keep.has(b.b)).length!==1)return null;
+    const connected=set=>{
+      const seen=new Set([set.values().next().value]),queue=[...seen];
+      for(let q=0;q<queue.length;q++)for(const b of parentBonds){
+        if(b.id===cut.id)continue;
+        const n=b.a===queue[q]?b.b:b.b===queue[q]?b.a:null;
+        if(n!==null&&set.has(n)&&!seen.has(n)){seen.add(n);queue.push(n);}
+      }
+      return seen.size===set.size;
+    };
+    if(!connected(keep)||!connected(lost))return null;
+    if(massOf(A,[...parent])!==f.parentMz||massOf(A,[...keep])!==f.mz||massOf(A,[...lost])!==f.lostMass||f.mz+f.lostMass!==f.parentMz)return null;
+    if(formulaOf(A,[...keep]).formula!==f.formula||formulaOf(A,[...lost]).formula!==f.lostFormula||f.ionType!=='EE⁺')return null;
+    const electrons=s=>[...s].reduce((n,i)=>n+Z[A[i].el],0);
+    if((electrons(keep)-1)%2!==0)return null;
+    let parentFrag=null,radical=null,parentCharge=null,newPi=null;
+    if(kind==='primary'){
+      if(parent.size!==A.length||f.parentMz!==a.mw||f.parentId||f.parentIonType!=='OE⁺•'||f.lossKind!=='radical'||
+          f.radicalAtomId!==departing||(electrons(parent)-1)%2!==1||electrons(lost)%2!==1)return null;
+      radical=departing;
+    }else{
+      parentFrag=a.fragments.find(x=>x.id===f.parentId);
+      if(!parentFrag||inductiveVisualKind(parentFrag)!=='primary'||!inductiveAnimationWitness(a,parentFrag)||
+        parentFrag.mz!==f.parentMz||parentFrag.keepIds.length!==parent.size||parentFrag.keepIds.some(i=>!parent.has(i))||
+        f.parentIonType!=='EE⁺'||f.lossKind!=='neutral'||(electrons(parent)-1)%2!==0||electrons(lost)%2!==0)return null;
+      parentCharge=parentFrag.chargeAtomId;
+      if(!lost.has(parentCharge)||!Array.isArray(f.neutralDoubleBond)||f.neutralDoubleBond.length!==2)return null;
+      const [u,v]=f.neutralDoubleBond;
+      if(u===v||!lost.has(u)||!lost.has(v)||![u,v].includes(parentCharge)||A[u].el!=='C'||A[v].el!=='C')return null;
+      newPi=parentBonds.find(b=>(b.a===u&&b.b===v)||(b.b===u&&b.a===v));
+      if(!newPi||newPi.id===cut.id||newPi.order!==1||newPi.aromatic)return null;
+    }
+    return {kind,f,parent,keep,lost,cut,parentBonds,charge,radical,parentCharge,newPi,parentFrag,
+      parentFormula:formulaOf(A,[...parent]).formula,cutDescription:A[charge].el+'–'+A[departing].el+' σ 键'};
+  }
+  function canPlayFragment(a,f){
+    return !!f&&(inductiveVisualKind(f)?!!inductiveAnimationWitness(a,f):!f.schematic);
+  }
+  function prepareInductiveLayout(mol,w){
+    // Start from the real molecular graph; use the severed bridge's orthogonal
+    // layout and only translate the two intact components, never relocate a H.
+    let coords=buildLayout(mol,w.f);
+    const kx=[...w.keep].map(i=>coords[i].x),lx=[...w.lost].map(i=>coords[i].x);
+    const distance=Math.max(2.7,Math.max(...kx)-Math.min(...lx)+1.55);
+    w.ionShift=-distance/2;w.lostShift=distance/2;
+    const end=i=>coords[i].x+(w.keep.has(i)?w.ionShift:w.lostShift);
+    const xx=[...w.parent].flatMap(i=>[coords[i].x,end(i)]);
+    const yy=[...w.parent].map(i=>coords[i].y),zz=[...w.parent].map(i=>coords[i].z);
+    const cx=(Math.min(...xx)+Math.max(...xx))/2,cy=(Math.min(...yy)+Math.max(...yy))/2,cz=(Math.min(...zz)+Math.max(...zz))/2;
+    coords=coords.map(pt=>({x:pt.x-cx,y:pt.y-cy,z:pt.z-cz}));
+    return coords;
+  }
+  const I_PHASES_PRIMARY=['1. 母体定位','2. 标记 σ 键','3. 断键分离','4. 产物归属'];
+  const I_PHASES_SECONDARY=['1. 母离子定位','2. 标记 β–γ 键','3. 断键及成键','4. 产物归属'];
+  const I_PHASES_NORMAL=['1. 位点定位','2. 电子转移','3. 断键重组','4. 产物分离'];
+  // Electron-pair notation is derived from the already verified atom/bond partition.
+  // It never modifies a charge, fragment graph, intensity or ranking record.
+  function iElectronPairPlan(mol,w){
+    if(!mol||!w||!w.cut||!w.f)return null;
+    const f=w.f,A=mol.atoms,B=mol.bonds;
+    const bonded=(u,v,order)=>B.find(b=>((b.a===u&&b.b===v)||(b.a===v&&b.b===u))&&b.order===order&&!b.aromatic);
+    if(w.kind==='secondary'){
+      if(!w.parentFrag||f.parentId!==w.parentFrag.id||!w.newPi||w.newPi.id===w.cut.id||
+         !w.lost.has(w.newPi.a)||!w.lost.has(w.newPi.b)||w.newPi.order!==1||w.newPi.aromatic)return null;
+      return {kind:'secondary-pi',sourceBondId:w.cut.id,targetBondId:w.newPi.id,targetAtomId:null,formal:false,
+        note:'绿色双钩：β–γ 断键的电子对用于已核验的中性 C=C 键。二级脱烯烃，不是普通 i 裂解；无氢迁移。'};
+    }
+    if(w.kind!=='primary'||f.lossKind!=='radical'||w.radical==null||!w.lost.has(w.radical)||
+        ![w.cut.a,w.cut.b].includes(w.radical)||![w.cut.a,w.cut.b].includes(w.charge))return null;
+    const atom=A[w.radical],element=atom.el;
+    const families={hal:['F','Cl','Br','I'],ether:['O'],alcohol:['O'],amine:['N'],sulfide:['S'],thiol:['S']};
+    if(f.iClass==='sigma_alkyl'&&f.iRootKind==='alkyl'&&families[f.iFamily]?.includes(element)&&f.hetId===w.radical){
+      return {kind:'localized-hetero',sourceBondId:w.cut.id,targetAtomId:w.radical,targetBondId:null,formal:false,
+        chargeSite:w.radical,note:'双钩：C–'+element+' σ 键电子对指向 '+element+'。采用离去端承载 ⁺• 的电荷位点示意；断键后碳端带正电、中性自由基离去。'};
+    }
+    if(f.iClass==='carbonyl_alpha'&&element==='C'&&f.carbonylCId===w.radical&&f.alphaId===w.charge&&
+        A[f.carbonylOId]?.el==='O'&&w.lost.has(f.carbonylOId)&&bonded(f.carbonylCId,f.carbonylOId,2)){
+      return {kind:'formal-carbonyl-alpha',sourceBondId:w.cut.id,targetAtomId:w.radical,targetBondId:null,formal:true,
+        note:'虚线双钩：断键电子对的形式归属指向离去的羰基侧碳，不指远端 O。未核验羰基侧逐电子共振路径；不声称额外成键或氢迁移。'};
+    }
+    if(f.iClass==='carbonyl_beta'&&element==='C'&&f.alphaId===w.radical&&f.betaId===w.charge&&
+        A[f.carbonylCId]?.el==='C'&&A[f.carbonylOId]?.el==='O'&&w.lost.has(f.carbonylCId)&&w.lost.has(f.carbonylOId)&&
+        bonded(f.alphaId,f.carbonylCId,1)&&bonded(f.carbonylCId,f.carbonylOId,2)){
+      return {kind:'formal-carbonyl-beta',sourceBondId:w.cut.id,targetAtomId:w.radical,targetBondId:null,formal:true,
+        note:'虚线双钩：Cα–Cβ σ 键电子对形式归属 α 碳所在的羰基侧。可能涉及羰基侧电子重排；不画未证实的 π 成键或 H 转移。'};
+    }
+    const otherFamilies={acid:['O'],ester:['O'],amide:['N'],imine:['N'],thioester:['S'],...families};
+    if(['sigma_acyl','sigma_pi','sigma_other'].includes(f.iClass)&&otherFamilies[f.iFamily]?.includes(element)&&f.hetId===w.radical){
+      return {kind:'formal-hetero',sourceBondId:w.cut.id,targetAtomId:w.radical,targetBondId:null,formal:true,
+        note:'虚线双钩：仅表示 C–'+element+' σ 键电子对归属离去的 '+element+' 端。特殊结构的初始电荷位点和电子重排未确证。'};
+    }
+    return null;
+  }
+  function applyIElectronUI(w){
+    const info=document.getElementById('iAnimationInfo'),note=document.getElementById('iAnimElectron');
+    if(!info||!note)return;
+    for(const k of ['arrowKind','arrowSourceBond','arrowTargetAtom','arrowTargetBond','arrowVisible'])delete info.dataset[k];
+    if(!w){note.textContent='';note.hidden=true;return;}
+    w.electronPair=iElectronPairPlan(state.analysis.mol,w);
+    const plan=w.electronPair;
+    info.dataset.arrowKind=plan?.kind||'none';
+    info.dataset.arrowVisible='false';
+    if(plan){info.dataset.arrowSourceBond=String(plan.sourceBondId);if(plan.targetAtomId!=null)info.dataset.arrowTargetAtom=String(plan.targetAtomId);if(plan.targetBondId!=null)info.dataset.arrowTargetBond=String(plan.targetBondId);}
+    note.hidden=false;note.textContent=plan?plan.note:'电子路径证据不足，仅示意断键及原子分配，不绘制电子箭头。';
+    const phases=document.querySelectorAll('#phaseStrip .phase-pill');
+    if(phases[1])phases[1].textContent=!plan?'2. 标记 σ 键':plan.kind==='secondary-pi'?'2. π成键示意':plan.formal?'2. 形式电子对':'2. 电子对迁移';
+  }
+  function drawIElectronPairArrow(w,proj,scale,width,height,p){
+    const info=document.getElementById('iAnimationInfo'),plan=w.electronPair;
+    const visible=!!plan&&p>=.16&&p<.48;
+    if(info&&info.dataset.arrowVisible!==String(visible))info.dataset.arrowVisible=String(visible);
+    if(!visible)return;
+    // Use the geometric midpoint of the actual broken bond; the target is
+    // either its real leaving atom, or the verified neutral product π-bond site.
+    const pa=proj[w.cut.a],pb=proj[w.cut.b],source={x:(pa.sx+pb.sx)/2,y:(pa.sy+pb.sy)/2};
+    let target,radius=0;
+    if(plan.targetAtomId!=null){
+      const z=proj[plan.targetAtomId];target={x:z.sx,y:z.sy};
+      radius=Math.max(3,(CPK[state.analysis.mol.atoms[plan.targetAtomId].el]?.r||.36)*scale*z.pf*.88);
+    }else{
+      const a=proj[w.newPi.a],b=proj[w.newPi.b];target={x:(a.sx+b.sx)/2,y:(a.sy+b.sy)/2};
+    }
+    const dx=target.x-source.x,dy=target.y-source.y,len=Math.hypot(dx,dy);
+    // In an edge-on or extremely zoomed-out view, suppress the illegible arrow
+    // rather than inventing an alternate direction.
+    if(len<3){if(info)info.dataset.arrowVisible='false';return;}
+    const ux=dx/len,uy=dy/len,nx=-uy,ny=ux;
+    const bend=Math.max(29,Math.min(width<430?45:62,len*1.1+13));
+    // Pick the curve on the side with more breathing room in the viewport.
+    const options=[-1,1].map(sign=>({x:(source.x+target.x)/2+nx*bend*sign,y:(source.y+target.y)/2+ny*bend*sign}));
+    function room(c){return Math.min(c.x-14,width-c.x-14,c.y-43,height-c.y-30)+(c.y<source.y?4:0)}
+    const control=room(options[0])>=room(options[1])?options[0]:options[1];
+    let vx=target.x-control.x,vy=target.y-control.y,V=Math.hypot(vx,vy)||1;
+    vx/=V;vy/=V;
+    const endpoint={x:target.x-vx*(radius+4),y:target.y-vy*(radius+4)};
+    const tangent={x:endpoint.x-control.x,y:endpoint.y-control.y},T=Math.hypot(tangent.x,tangent.y)||1;
+    const tx=tangent.x/T,ty=tangent.y/T,px=-ty,py=tx;
+    const color=plan.kind==='secondary-pi'?'#b5f1cb':'#ffd098';
+    const ctx=mctx,headLen=11,headHalf=5.6;
+    ctx.save();
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=2.65;
+    if(plan.formal)ctx.setLineDash([5,3]);
+    ctx.beginPath();ctx.moveTo(source.x,source.y);ctx.quadraticCurveTo(control.x,control.y,endpoint.x,endpoint.y);ctx.stroke();
+    ctx.setLineDash([]);
+    // A single curved line with a full, two-barbed head. Not two fishhooks and
+    // not a double-ended equilibrium/resonance arrow.
+    ctx.beginPath();
+    ctx.moveTo(endpoint.x-tx*headLen+px*headHalf,endpoint.y-ty*headLen+py*headHalf);
+    ctx.lineTo(endpoint.x,endpoint.y);
+    ctx.lineTo(endpoint.x-tx*headLen-px*headHalf,endpoint.y-ty*headLen-py*headHalf);
+    ctx.stroke();
+    // Compact notation adjacent to the curve, not covering the leaving atom.
+    const lab=plan.kind==='secondary-pi'?'2e⁻ · π':plan.formal?'2e⁻ · 形式':'2e⁻';
+    ctx.font='700 11px ui-monospace, monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+    const tw=ctx.measureText(lab).width+8,lx=Math.max(tw/2+3,Math.min(width-tw/2-3,control.x)),ly=Math.max(13,Math.min(height-13,control.y-10));
+    ctx.fillStyle='rgba(16,33,27,0.94)';ctx.fillRect(lx-tw/2,ly-8,tw,16);
+    ctx.fillStyle=color;ctx.fillText(lab,lx,ly);ctx.restore();
+  }
+
+  function setInductiveAnimationUI(w){
+    const info=document.getElementById('iAnimationInfo');
+    if(!info)return;
+    info.hidden=!w;
+    const phase= !w?I_PHASES_NORMAL:w.kind==='secondary'?I_PHASES_SECONDARY:I_PHASES_PRIMARY;
+    document.querySelectorAll('#phaseStrip .phase-pill').forEach((b,i)=>b.textContent=phase[i]);
+    document.getElementById('labelLayer').replaceChildren();
+    document.getElementById('leaderSvg').replaceChildren();
+    applyIElectronUI(w);
+    if(!w)return;
+    const f=w.f;
+    document.getElementById('iAnimParent').textContent='母体 '+w.parentFormula+(w.kind==='primary'?'⁺•':'⁺')+' · m/z '+f.parentMz;
+    document.getElementById('iAnimIon').textContent='正离子 '+f.formula+'⁺ · m/z '+f.mz;
+    document.getElementById('iAnimLost').textContent=(w.kind==='primary'?'中性自由基 '+f.lostFormula+'•':'中性烯烃 '+f.lostFormula)+' · 标称质量 '+f.lostMass;
+    document.getElementById('iAnimBond').textContent=w.kind==='secondary'?'断开 β–γ σ 键；形成中性烯烃的双键。':'断开实际 '+w.cutDescription+'；不转移氢原子。';
+    document.getElementById('iAnimStage').textContent='母体定位';
+  }
+  function iCoordsAt(w,p){
+    const sep=smoothstep(0.48,0.98,p);
+    return basePos.map((pt,i)=>({x:pt.x+(w.keep.has(i)?w.ionShift*sep:w.lost.has(i)?w.lostShift*sep:0),y:pt.y,z:pt.z}));
+  }
+  function renderInductiveAnimation(w){
+    const mol=state.analysis.mol,p=state.progress,view=document.getElementById('viewportWrap');
+    const width=view.clientWidth,height=view.clientHeight,ctx=mctx;
+    ctx.clearRect(0,0,width,height);
+    ctx.strokeStyle='rgba(140,180,159,0.08)';ctx.lineWidth=1;
+    for(let x=(width%40)/2;x<width;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke();}
+    for(let y=(height%40)/2;y<height;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke();}
+    // Fixed framing across all phases. Fit both parent and final separation using
+    // current camera orientation, while retaining user pan/zoom.
+    const final=iCoordsAt(w,1),cur=iCoordsAt(w,p);
+    const cx=width/2+state.cam.panX,cy=height/2+state.cam.panY;
+    let mx=.8,my=.8;
+    for(const i of w.parent){
+      if(!state.showH&&mol.atoms[i].el==='H')continue;
+      for(const pt of [basePos[i],final[i]]){
+        const q=project(pt,width,height,1),r=(CPK[mol.atoms[i].el]?.r||.36)*q.pf;
+        mx=Math.max(mx,Math.abs(q.sx-cx)+r);my=Math.max(my,Math.abs(q.sy-cy)+r);
+      }
+    }
+    const scale=Math.max(1,Math.min((width-35)*.48/mx,Math.max(65,height-98)*.48/my,57))*state.cam.zoom;
+    const proj=cur.map(pt=>project(pt,width,height,scale)),showAtom=i=>w.parent.has(i)&&(state.showH||mol.atoms[i].el!=='H');
+    let minGap=Infinity;
+    const visible=[...w.parent].filter(showAtom);
+    for(let j=0;j<visible.length;j++)for(let k=j+1;k<visible.length;k++){
+      const x=cur[visible[j]],y=cur[visible[k]];
+      minGap=Math.min(minGap,Math.hypot(x.x-y.x,x.y-y.y,x.z-y.z));
+    }
+    document.getElementById('hudMinDist').textContent='最小球间距: '+(isFinite(minGap)?minGap.toFixed(2):'--')+' 示意单位';
+    const broken=p>=.48,marked=p>=.15&&!broken;
+    const ep=w.electronPair,stage=p<.2?'母体定位':p<.48?(!ep?'标记待断 σ 键':ep.formal?'电子对形式归属':ep.kind==='secondary-pi'?'电子对成键示意':'电子对迁移示意'):p<.76?'断键并分离':'离子／中性体归属';
+    const stageEl=document.getElementById('iAnimStage');if(stageEl.textContent!==stage)stageEl.textContent=stage;
+    if(state.showGhost&&broken){
+      const ghost=basePos.map(pt=>project(pt,width,height,scale));
+      ctx.save();ctx.strokeStyle='#94a3b8';ctx.globalAlpha=.17;ctx.lineWidth=1.8;
+      for(const b of w.parentBonds){if(!showAtom(b.a)||!showAtom(b.b))continue;ctx.beginPath();ctx.moveTo(ghost[b.a].sx,ghost[b.a].sy);ctx.lineTo(ghost[b.b].sx,ghost[b.b].sy);ctx.stroke();}
+      ctx.restore();
+    }
+    const draw=[];
+    for(const b of w.parentBonds){
+      if(!showAtom(b.a)||!showAtom(b.b)||(broken&&b.id===w.cut.id))continue;
+      draw.push({type:'bond',b,z:(proj[b.a].z+proj[b.b].z)/2-.02});
+    }
+    for(const i of visible)draw.push({type:'atom',i,z:proj[i].z});
+    draw.sort((a,b)=>a.z-b.z);
+    for(const item of draw){
+      if(item.type==='bond'){
+        const b=item.b,pa=proj[b.a],pb=proj[b.b],dx=pb.sx-pa.sx,dy=pb.sy-pa.sy,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+        const selected=b.id===w.cut.id&&marked;
+        const isNewPi=broken&&w.newPi&&w.newPi.id===b.id;
+        const order=isNewPi?2:b.order;
+        ctx.save();ctx.strokeStyle=selected?'#ffbc81':isNewPi?'#afdbc4':'#81959a';ctx.lineCap='round';ctx.lineWidth=selected?3.4:Math.min(4.2,Math.max(1.5,scale*.09))*((pa.pf+pb.pf)/2);
+        if(selected)ctx.setLineDash([5,3]);
+        const gap=Math.min(4,Math.max(1.8,scale*.08));
+        const offs=order>=3?[-gap*1.55,0,gap*1.55]:order===2?[-gap,gap]:[0];
+        offs.forEach(v=>{ctx.beginPath();ctx.moveTo(pa.sx+nx*v,pa.sy+ny*v);ctx.lineTo(pb.sx+nx*v,pb.sy+ny*v);ctx.stroke()});
+        if(b.aromatic&&order===1&&!selected){ctx.strokeStyle='#a9bfb0';ctx.setLineDash([3,3]);ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(pa.sx+nx*gap*1.5,pa.sy+ny*gap*1.5);ctx.lineTo(pb.sx+nx*gap*1.5,pb.sy+ny*gap*1.5);ctx.stroke();}
+        ctx.restore();
+      }else{
+        const i=item.i,at=mol.atoms[i],pt=proj[i],spec=CPK[at.el]||CPK.C,rr=Math.max(3,spec.r*scale*pt.pf*.88);
+        const charge=broken?i===w.charge:i===w.parentCharge;
+        const radical=broken&&i===w.radical,parentOE=!broken&&w.electronPair?.kind==='localized-hetero'&&i===w.electronPair.chargeSite;
+        ctx.save();
+        if(charge||radical||parentOE||(!broken&&marked&&(i===w.cut.a||i===w.cut.b))){
+          const color=charge?'#a9e6d0':radical?'#ffc38e':'#f3c28a';
+          ctx.beginPath();ctx.arc(pt.sx,pt.sy,rr+4,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.stroke();
+        }
+        const grad=ctx.createRadialGradient(pt.sx-rr*.35,pt.sy-rr*.35,rr*.08,pt.sx,pt.sy,rr);
+        grad.addColorStop(0,'#fff');grad.addColorStop(.28,spec.fill);grad.addColorStop(1,spec.dark);
+        ctx.beginPath();ctx.arc(pt.sx,pt.sy,rr,0,Math.PI*2);ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=.8;ctx.stroke();
+        if(at.el!=='H'||state.showH){
+          ctx.fillStyle='#fff';ctx.font='700 '+Math.max(8,Math.round(rr*.82))+'px ui-monospace, monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(at.el,pt.sx,pt.sy+.5);
+        }
+        if(charge||radical||parentOE){
+          const text=parentOE?'⁺•':charge?'+':'•',x=pt.sx+rr*.82,y=pt.sy+(parentOE?rr*.83:-rr*.83);
+          ctx.beginPath();ctx.arc(x,y,parentOE?10:8.4,0,Math.PI*2);ctx.fillStyle=charge?'#205447':'#694323';ctx.fill();ctx.strokeStyle=charge?'#a9e6d0':'#ffc38e';ctx.lineWidth=1.3;ctx.stroke();
+          ctx.font=parentOE?'700 12px sans-serif':'700 13px sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,x,y+.1);
+        }
+        ctx.restore();
+      }
+    }
+    drawIElectronPairArrow(w,proj,scale,width,height,p);
+    renderInductiveProductLabels(w,proj,visible,width,height,p,scale);
+  }
+  function renderInductiveProductLabels(w,proj,visible,width,height,p,scale){
+    const layer=document.getElementById('labelLayer'),svg=document.getElementById('leaderSvg');
+    if(p<.56){if(layer.childElementCount)layer.replaceChildren();if(svg.childElementCount)svg.replaceChildren();return;}
+    const ionIds=visible.filter(i=>w.keep.has(i)),lostIds=visible.filter(i=>w.lost.has(i));
+    const a=centroidOf(ionIds,proj),b=centroidOf(lostIds,proj);
+    const f=w.f,ionText='m/z '+f.mz+' · '+f.formula+'⁺',lostText=(w.kind==='primary'?f.lostFormula+'•':f.lostFormula)+' · 中性';
+    const text=[ionText,lostText];
+    if(layer.dataset.iAnimationId!==f.id||layer.childElementCount!==2||!layer.firstElementChild?.classList.contains('i-product-label')){
+      layer.replaceChildren();layer.dataset.iAnimationId=f.id;
+      text.forEach((t,i)=>{const el=document.createElement('div');el.className='i-product-label '+(i?'i-product-neutral':'i-product-ion');el.textContent=t;el.setAttribute('aria-hidden','true');layer.appendChild(el);});
+    }
+    const bw=Math.max(85,Math.min(182,(width-25)/2)),top=width<430?74:43,bh=26;
+    const bounds=(pt,ids)=>{
+      // Keep labels outside the actual projected ball silhouettes, including the root marker.
+      const lo=Math.min(...ids.map(i=>proj[i].sy-(CPK[state.analysis.mol.atoms[i].el]?.r||.36)*scale*proj[i].pf*.88-11));
+      const hi=Math.max(...ids.map(i=>proj[i].sy+(CPK[state.analysis.mol.atoms[i].el]?.r||.36)*scale*proj[i].pf*.88+8));
+      const above=lo-bh-8,below=hi+8,limit=height-bh-42;
+      const y=above>=top?above:below<=limit?below:Math.max(top,Math.min(limit,above));
+      return {x:Math.min(width-bw-8,Math.max(8,pt.x-bw/2)),y};
+    };
+    const positions=[bounds(a,ionIds),bounds(b,lostIds)];
+    const [x,y]=positions;
+    if(Math.abs((x.x+bw/2)-(y.x+bw/2))<bw+7&&Math.abs(x.y-y.y)<bh+7){
+      if(a.x<=b.x){x.x=8;y.x=width-bw-8;}else{x.x=width-bw-8;y.x=8;}
+      if(Math.abs(x.y-y.y)<bh+7){const ysafe=Math.min(x.y,y.y);x.y=ysafe;y.y=ysafe;}
+    }
+    svg.setAttribute('viewBox','0 0 '+width+' '+height);
+    svg.innerHTML=positions.map((r,i)=>{const pt=i?b:a;return '<line x1="'+(r.x+bw/2)+'" y1="'+(r.y+bh/2)+'" x2="'+pt.x+'" y2="'+pt.y+'" stroke="'+(i?'#ffc38e':'#a9e6d0')+'" stroke-width="1.2" stroke-dasharray="3,3"/>';}).join('');
+    positions.forEach((r,i)=>{const el=layer.children[i];el.style.width=bw+'px';el.style.left=r.x+'px';el.style.top=r.y+'px';});
+  }
+
   function render3DScene() {
     const a = state.analysis;
     if (!a || !basePos.length) return;
+    if(activeInductiveAnimation&&activeInductiveAnimation.f===state.activeFrag){renderInductiveAnimation(activeInductiveAnimation);return;}
     const mol = a.mol, frag = state.activeFrag, p = state.progress;
-    const schematic = !!(frag && frag.schematic);
+    const schematic = !!(frag && (frag.schematic||frag.mech==='inductive'||inductiveVisualKind(frag)==='secondary'));
     const wrap = document.getElementById('viewportWrap');
     const w = wrap.clientWidth, h = wrap.clientHeight;
     mctx.clearRect(0, 0, w, h);
@@ -2825,7 +3531,7 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
     });
 
     // 电子转移曲箭头（阶段 2: 0.16 ~ 0.55）
-    if (!schematic && frag && p >= 0.16 && p <= 0.58 && frag.brokenBondIds && frag.brokenBondIds.length) {
+    if (!schematic && frag && frag.mech!=='inductive' && p >= 0.16 && p <= 0.58 && frag.brokenBondIds && frag.brokenBondIds.length) {
       const b = mol.bonds[frag.brokenBondIds[0]];
       const pa = proj[b.a], pb = proj[b.b];
       const mx = (pa.sx + pb.sx) / 2, my = (pa.sy + pb.sy) / 2;
@@ -2834,12 +3540,16 @@ html[data-theme=dark] .spec-wrap svg path[fill="#55716b"]{fill:#a6c1b0}
       mctx.strokeStyle = col; mctx.fillStyle = col; mctx.lineWidth = 2.4;
       mctx.beginPath();
       mctx.moveTo(mx, my);
-      const targetPt = frag.mech === 'inductive' ? proj[frag.hetId] : pa;
+      const targetPt = pa;
       const cpx = (mx + targetPt.sx) / 2, cpy = Math.min(my, targetPt.sy) - 26;
       mctx.quadraticCurveTo(cpx, cpy, targetPt.sx, targetPt.sy - 14);
       mctx.stroke();
+      if(frag.mech==='alpha'){
+        const x=targetPt.sx,y=targetPt.sy-14,dx=x-cpx,dy=y-cpy,L=Math.hypot(dx,dy)||1,tx=dx/L,ty=dy/L;
+        mctx.beginPath();mctx.moveTo(x-tx*10-ty*5,y-ty*10+tx*5);mctx.lineTo(x,y);mctx.stroke();
+      }
       mctx.font = '700 11px ui-monospace, monospace'; mctx.textAlign = 'center';
-      mctx.fillText(frag.mech === 'inductive' ? '2e⁻ →' : '1e⁻ ⇀', cpx, cpy - 6);
+      mctx.fillText('1e⁻ ⇀', cpx, cpy - 6);
       mctx.restore();
     }
 
@@ -3258,13 +3968,14 @@ function eiDiagnosticSummary(input=null){
       const act = state.activeFrag && state.activeFrag.id === f.id;
       const pillCls = f.channel === 'ox_sec' ? 'pill-neutral-sec' : m.pill;
       const dispAb = state.specView === 'raw' ? f.rawNorm : f.netAb;
-      const note = f.consumed
+      const dispLabel=f.unweighted?'未标定':dispAb+'%';
+      const note = f.iHeuristicAdded ? "经验档 "+f.rawAb+"（同量谱线取最大）" : f.consumed
         ? `初生 ${f.rawNorm}% · 二级消耗 -${Math.round((f.consumed / Math.max(1, f.rawAb)) * 100)}%`
         : (f.sources && f.sources.length > 1) ? `多源汇聚: ${f.sources.map(s => `${s.parentMz}→${f.mz}`).join(', ')}` : '';
       return `<button class="frag-item ${act?'active':''}" data-id="${f.id}">
-        <div class="frag-top"><span class="frag-mz mono"><small>m/z</small> ${f.mz}</span><span class="frag-percent mono">${dispAb}%</span></div>
-        <div class="frag-kind"><span class="pill ${pillCls}">${m.label}</span>${f.schematic ? ' <span class="mode-note">示意</span>' : ''}</div>
-        <div class="frag-bar"><i style="width:${dispAb}%;background:${m.color};"></i></div>
+        <div class="frag-top"><span class="frag-mz mono"><small>m/z</small> ${f.mz}</span><span class="frag-percent mono">${dispLabel}</span></div>
+        <div class="frag-kind"><span class="pill ${pillCls}">${m.label}</span>${inductiveVisualKind(f)&&inductiveAnimationWitness(a,f)?' <span class="mode-note">断键动画</span>':f.schematic?' <span class="mode-note">示意</span>':''}${f.mech==='inductive'?' <span class="mode-note">'+f.formula+'⁺ · '+f.subTag+(f.iHeuristicAdded?' · 经验档 '+f.rawAb:'')+'</span>':''}</div>
+        ${f.unweighted?'<div class="mode-note">位置候选 · 不计入理论强度</div>':''}<div class="frag-bar"><i style="width:${dispAb}%;background:${m.color};"></i></div>
         <div class="frag-context"><span>${f.subtitle}</span>${note ? ' · '+note : ''}</div>
       </button>`;
     }).join('');
@@ -3276,17 +3987,22 @@ function eiDiagnosticSummary(input=null){
 
   function selectFrag(f, resetProg = false) {
     state.activeFrag = f;
-    basePos = buildLayout(state.analysis.mol, f && f.schematic ? null : f);
+    const iWitness=inductiveAnimationWitness(state.analysis,f);
+    activeInductiveAnimation=iWitness;
+    const iTarget=!!(f&&(f.mech==='inductive'||inductiveVisualKind(f)==='secondary'));
+    basePos=iWitness?prepareInductiveLayout(state.analysis.mol,iWitness):buildLayout(state.analysis.mol,f&&(f.schematic||iTarget)?null:f);
+    setInductiveAnimationUI(iWitness);
+    document.getElementById('viewportWrap').classList.toggle('inductive-animation',!!iWitness);
     if (resetProg) { state.progress = 0.08; state.playing = true; document.getElementById('playPauseBtn').textContent = '⏸ 暂停'; }
     document.getElementById('hudMechBadge').textContent = f ? `${MECH[f.mech].label} · m/z ${f.mz}` : '分子离子 M⁺•';
     document.getElementById('hudFrameBadge').textContent = (f && f.mcPath) ? '平面六元环 R=2.65' : '标准正交机位 (XY平面)';
-    const schematic = !!(f && f.schematic);
+    const schematic = !!(f && (f.schematic||iTarget)&&!iWitness);
     document.getElementById('mechanismSummary').textContent=f ? `机理说明 · m/z ${f.parentMz} → ${f.mz}${f.subTag?' · '+f.subTag:''}` : '机理说明';
-    document.getElementById('hudFrameBadge').textContent = schematic ? '母体原子/断键示意 · 非动力学' : (f && f.mcPath) ? '六元环示意布局' : '分子结构动画示意';
+    document.getElementById('hudFrameBadge').textContent = iWitness?'断键分离 · 机理示意':schematic ? '母体原子/断键示意 · 非动力学' : (f && f.mcPath) ? '六元环示意布局' : '分子结构动画示意';
     for (const el of document.querySelectorAll('#playPauseBtn,#replayBtn,#timeSlider,.speed-btn,.phase-pill,#toggleGhost')) el.disabled = schematic || !f;
     document.getElementById('viewportWrap').classList.toggle('schematic-mode',schematic);
     document.getElementById('structureLegend').classList.toggle('hidden',!schematic);
-    document.getElementById('mechExplain').textContent = f ? (schematic ? `【原子归属示意】m/z ${f.parentMz} → ${f.mz} [${f.formula}]；失去 ${f.lostFormula} (-${f.lostMass})。此图仅标示母体原子归属与断键，不表示电子移动、新键形成、产物几何或反应动力学。 ` : '') + f.reason : '当前分子无匹配的裂解碎片。';
+    document.getElementById('mechExplain').textContent = f ? (iWitness ? '【断键分离动画】依据实际母体原子、断键及质量守恒显示产物归属；双钩仅表示有条件的成对电子迁移或形式归属，不是实测电子轨迹、反应分支或动力学模拟，不改变理论强度。 ' : schematic ? `【原子归属示意】m/z ${f.parentMz} → ${f.mz} [${f.formula}]；失去 ${f.lostFormula} (-${f.lostMass})。此图仅标示母体原子归属与断键，不表示电子移动、新键形成、产物几何或反应动力学。 ` : '') + f.reason : '当前分子无匹配的裂解碎片。';
     if (schematic || !f) {
       state.playing=false;
       state.progress=0;
@@ -3296,12 +4012,12 @@ function eiDiagnosticSummary(input=null){
     }
 
     const cb = document.getElementById('chainCascadeBtn');
-    const sec = f ? state.analysis.fragments.find(x => x.parentMz === f.mz) : null;
-    const parentFrag = (f && f.parentMz !== state.analysis.mw) ? state.analysis.fragments.find(x => x.mz === f.parentMz) : null;
-    if (parentFrag && !schematic && !parentFrag.schematic) {
+    const sec = f&&!f.unweighted ? state.analysis.fragments.find(x => !x.unweighted&&(x.parentId ? x.parentId===f.id : f.mech!=='inductive'&&x.parentMz===f.mz)) : null;
+    const parentFrag = (f && f.parentMz !== state.analysis.mw) ? state.analysis.fragments.find(x => !x.unweighted&&(f.parentId ? x.id===f.parentId : x.mech!=='inductive'&&x.mz===f.parentMz)) : null;
+    if (parentFrag && !schematic && canPlayFragment(state.analysis,parentFrag)) {
       cb.classList.remove('hidden'); cb.dataset.mode = 'chain'; cb.dataset.p1 = parentFrag.id; cb.dataset.p2 = f.id;
       cb.textContent = `⏭ 连播一级 → 二级 (${parentFrag.mz}→${f.mz})`;
-    } else if (sec && !schematic && !sec.schematic) {
+    } else if (sec && !schematic && canPlayFragment(state.analysis,sec)) {
       cb.classList.remove('hidden'); cb.dataset.mode = 'next'; cb.dataset.next = sec.id;
       cb.textContent = `⏭ 播放二级裂解 ${f.mz}→${sec.mz}`;
     } else cb.classList.add('hidden');
@@ -3355,18 +4071,36 @@ function eiDiagnosticSummary(input=null){
       out+='<g><title>'+label+'</title><line x1="'+x+'" y1="'+midY+'" x2="'+x+'" y2="'+(midY-y/100*hUp)+'" stroke="#527877" stroke-width="1.8" stroke-dasharray="2 1"/></g>';
     }
 
-    // 理论碎片峰
-    a.fragments.forEach(f => {
-      const abVal = +(ref3.strengths.get(f.id) || 0).toFixed(1);
-      const x = xOf(f.mz), y = midY - (abVal / 100) * hUp;
-      const act = state.activeFrag && state.activeFrag.id === f.id;
-      const col = act ? '#ffffff' : MECH[f.mech].color;
-      out += `<g class="sp-bar" data-fid="${f.id}" data-mz="${f.mz}" data-ab="${abVal}" data-lbl="${MECH[f.mech].label}" style="cursor:pointer;">
-        <rect x="${x-6}" y="${pT}" width="12" height="${hUp}" fill="transparent"/>
-        <line x1="${x}" y1="${midY}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="${act?4.6:3.2}" stroke-linecap="round"/>
-        <text x="${x}" y="${y-6}" text-anchor="middle" font-size="${act?11:9.5}" font-weight="${act?700:500}" fill="${col}" font-family="monospace">${f.mz}</text>
-      </g>`;
-    });
+    // 理论碎片峰：一个名义 m/z 一根强度线；多个解释取最大权重。
+    const byMz=new Map(), posMz=new Map();
+    for(const f of a.fragments){
+      const group=f.unweighted?posMz:byMz;
+      if(!group.has(f.mz))group.set(f.mz,[]);
+      group.get(f.mz).push(f);
+    }
+    for(const [z,group] of byMz){
+      const strength=f=>ref3.strengths.get(f.id)||0;
+      const strongest=group.reduce((p,q)=>strength(q)>strength(p)?q:p);
+      const f=group.find(v=>v.id===state.activeFrag?.id)||strongest;
+      const abVal=+strength(strongest).toFixed(1);if(!(abVal>0))continue;
+      const x=xOf(z),y=midY-abVal/100*hUp;
+      const act=group.some(v=>v.id===state.activeFrag?.id);
+      const col=act?'#ffffff':MECH[strongest.mech].color;
+      out+='<g class="sp-bar" data-fid="'+f.id+'" data-mz="'+z+'" data-ab="'+abVal+'" data-lbl="'+MECH[strongest.mech].label+'" data-count="'+group.length+'" style="cursor:pointer;">'+
+        '<rect x="'+(x-6)+'" y="'+pT+'" width="12" height="'+hUp+'" fill="transparent"/>'+
+        '<line x1="'+x+'" y1="'+midY+'" x2="'+x+'" y2="'+y+'" stroke="'+col+'" stroke-width="'+(act?4.6:3.2)+'" stroke-linecap="round"/>'+
+        '<text x="'+x+'" y="'+(y-6)+'" text-anchor="middle" font-size="'+(act?11:9.5)+'" font-weight="'+(act?700:500)+'" fill="'+col+'" font-family="monospace">'+z+'</text></g>';
+    }
+    // Hollow orange diamonds mark uncalibrated positions, NOT zero measured
+    // intensity, additional peaks, or an intensity assigned for matching.
+    for(const [z,group] of posMz){
+      const f=group.find(v=>v.id===state.activeFrag?.id)||group[0],act=f.id===state.activeFrag?.id;
+      const x=xOf(z)+(byMz.has(z)?5:0),y=midY-4.5,col=MECH.inductive.color;
+      out+='<g class="sp-bar i-position-marker" data-fid="'+f.id+'" data-mz="'+z+'" data-unweighted="1" data-count="'+group.length+'" data-lbl="i裂解位置候选" style="cursor:pointer;">'+
+        '<title>m/z '+z+' · '+group.length+' 条未标定 i 路径；不计峰强或评分，完整原子路径见碎片列表。</title>'+
+        '<path d="M '+x+' '+(y-4)+' L '+(x+4)+' '+y+' L '+x+' '+(y+4)+' L '+(x-4)+' '+y+' Z" fill="'+(act?col:'var(--panel)')+'" stroke="'+col+'" stroke-width="'+(act?2.8:1.7)+'"/>'+
+        (!byMz.has(z)?'<text x="'+x+'" y="'+(y-8)+'" text-anchor="middle" font-size="9" fill="'+col+'" font-family="monospace">'+z+'</text>':'')+'</g>';
+    }
 
     // 叠加实测峰
     if (showExp) {
@@ -3394,7 +4128,7 @@ function eiDiagnosticSummary(input=null){
         tip.classList.remove('hidden');
         tip.style.left = (e.clientX - rect.left + 10) + 'px';
         tip.style.top = (e.clientY - rect.top - 26) + 'px';
-        tip.textContent = `m/z ${g.dataset.mz} · ${g.dataset.lbl} · ${g.dataset.ab}%`;
+        tip.textContent = g.dataset.unweighted ? `m/z ${g.dataset.mz} · i裂解未标定 · ${g.dataset.count}条候选（不计峰强）` : `m/z ${g.dataset.mz} · ${g.dataset.lbl} · 最大权重 ${g.dataset.ab}% · ${g.dataset.count||1}条解释`;
       });
       g.addEventListener('mouseleave', () => tip.classList.add('hidden'));
     });
@@ -3424,14 +4158,15 @@ function eiDiagnosticSummary(input=null){
     prim.forEach((f, i) => {
       const y = ((i + 1) / (prim.length + 1)) * H, col = MECH[f.mech].color;
       html += `<path d="M 160 ${H/2} C 235 ${H/2}, 255 ${y}, 335 ${y}" fill="none" stroke="${col}" stroke-width="2"/>
-        <text x="248" y="${y-6}" text-anchor="middle" fill="${col}" font-size="10" font-family="monospace">-${f.lostMass} ${f.lostFormula}</text>
+        <text x="248" y="${y-6}" text-anchor="middle" fill="${col}" font-size="10" font-family="monospace">-${f.lostMass} ${f.lostFormula}${inductiveVisualKind(f)==='primary'&&f.lossKind==='radical'?'•':''}</text>
         <g class="tnode" data-id="${f.id}" style="cursor:pointer;">
           <rect x="335" y="${y-22}" width="220" height="44" rx="11" fill="#0d1829" stroke="${col}" stroke-width="1.8"/>
-          <text x="445" y="${y-2}" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="monospace">m/z ${f.mz} [${f.formula}] (${f.netAb}%)</text>
+          <text x="445" y="${y-2}" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="monospace">m/z ${f.mz} [${f.formula}] (${f.unweighted?'未标定':f.netAb+'%'})</text>
           <text x="445" y="${y+13}" text-anchor="middle" fill="${col}" font-size="10">${MECH[f.mech].label}${f.subTag?' · '+f.subTag:''}</text>
         </g>`;
       secList.forEach(s => {
-        const src = (s.sources || []).find(x => x.parentId ? x.parentId === f.id : x.parentMz === f.mz);
+        if(f.unweighted)return; // mass equality is not a parent ID
+        const src = inductiveVisualKind(s)==='secondary'?(s.parentId===f.id?{lostMass:s.lostMass,lostFormula:s.lostFormula}:null):(s.sources || []).find(x => x.parentId ? x.parentId === f.id : f.mech!=='inductive'&&x.parentMz === f.mz);
         if (!src) return;
         const tp = secPos.get(s.id), kc = MECH[s.mech].color;
         html += `<path d="M 555 ${y} C 615 ${y}, 625 ${tp.y}, ${tp.x} ${tp.y}" fill="none" stroke="${kc}" stroke-width="2" stroke-dasharray="5,3"/>
@@ -5539,6 +6274,7 @@ const eiEnumClassifyMol = mol => eiEnumCandidates.classifyMol(mol);
 const EI_MECHANISM_DISCLAIMER='名义质量EI谱中的官能团成组证据，仅表示原模型的化学候选路径与若干实测质量位相容。单级谱不能确定离子元素式、母子关系或唯一路径；未见/弱峰不是反证。该层不生成/修改理论峰、峰强、动画、稳定性或结构；不把组分累加成概率。';
 const EI_MECHANISM_FAMILY_LABELS=Object.freeze({ketone:'酮',aldehyde:'醛',acid:'羧酸',ester:'酯',carbonyl:'羰基',alcohol:'醇',ether:'醚',hydrocarbon:'烃',mixed:'多官能团'});
 function eiMechanismEvidence(an,observed,reference=null){
+  if(an?.fragments?.some(f=>f.iHeuristicAdded)){const old=eiLegacyEvidenceReference7(an);an=old.analysis;reference=old.reference;}
   const MASS_E={C:12,H:1,O:16},ZZ={C:6,H:1,O:8},BASE_KEYS=['C','H','O'];
   const no=(summary,status='unknown')=>({status,support:0,patterns:[],claimedMzs:[],summary,disclaimer:EI_MECHANISM_DISCLAIMER,hiddenPatternCount:0,patternCount:0,verifiedWitnessCount:0,observedPeakCount:0,weakThreshold:2});
   if(!an||!an.mol||!Array.isArray(an.mol.atoms)||!Array.isArray(an.mol.bonds)||!Array.isArray(an.fragments)||!Number.isSafeInteger(an.mw))return no('尚无有效母分子与原模型预测，未加机制分。');
@@ -6094,12 +6830,15 @@ function eiMechanismEvidence(an,observed,reference=null){
     // Support can only be awarded by a robust *group*, never from an isolated mass
     // or the parent mass, and weak new observations cannot unlock support.
     const robustObs=new Map([...normalizedObs].filter(([mz,v])=>mz<an.mw&&v>=EI_MECHANISM_POLICY5.robustRelativePercent));
+    const hasNewI=an.fragments.some(f=>f.iHeuristicAdded);
+    const legacy=hasNewI?eiLegacyEvidenceReference7(an):{analysis:an,reference:reference||eiReference3(an)};
+    const legacyRaw=hasNewI?eiScore3(normalizedObs,legacy.reference,an.mw):raw;
     let full,robust,status='ok';
     try{
       if(typeof eiMechanismEvidence!=='function'){status='unavailable';full=eiMechanismClean5(null,normalizedObs);robust=eiMechanismClean5(null,robustObs);}
       else {
-        full=eiMechanismClean5(eiMechanismEvidence(an,new Map(normalizedObs),reference),normalizedObs);
-        robust=eiMechanismClean5(eiMechanismEvidence(an,new Map(robustObs),reference),robustObs);
+        full=eiMechanismClean5(eiMechanismEvidence(legacy.analysis,new Map(normalizedObs),legacy.reference),normalizedObs);
+        robust=eiMechanismClean5(eiMechanismEvidence(legacy.analysis,new Map(robustObs),legacy.reference),robustObs);
       }
     }catch(err){
       status='unavailable';full=eiMechanismClean5(null,normalizedObs);robust=eiMechanismClean5(null,robustObs);
@@ -6109,16 +6848,16 @@ function eiMechanismEvidence(an,observed,reference=null){
     const observedMzs=eiMechanismMzList5([...(full.claimedMzs||[]),...full.patterns.flatMap(p=>p.observedMzs||[])]).filter(z=>normalizedObs.has(z));
     let gatePassed=true,gateReason='同一正向机理组至少2个不同稳健观测峰，且原谱独立碎片命中≥3；机理与谱形同源，奖励有界。';
     if(status!=='ok'){gatePassed=false;gateReason='机理证据模块没有可验证结果；保留原始谱形分。';}
-    else if(raw.hit<EI_MECHANISM_POLICY5.minBaseHits){gatePassed=false;gateReason='原谱独立碎片命中不足3；机理组合不足以增加排序分。';}
+    else if(legacyRaw.hit<EI_MECHANISM_POLICY5.minBaseHits){gatePassed=false;gateReason='原谱独立碎片命中不足3；机理组合不足以增加排序分。';}
     else if(!groups.length){gatePassed=false;gateReason='没有同一正向机理组含至少2个真实且相对基峰≥2%、低于M的观测质量位；仅作解释、不奖励。';}
     else if(Math.min(full.support,robust.support)<=0){gatePassed=false;gateReason='全谱与稳健峰两种证据评估至少一种无正向支持；不奖励。';}
     const baseScore=raw.score,appliedSupport=gatePassed?Math.min(full.support,robust.support):0;
-    const score=Math.min(100,baseScore+Math.min(EI_MECHANISM_POLICY5.maxBonus,Math.max(0,100-baseScore))*appliedSupport);
+    const score=Math.min(100,baseScore+Math.min(EI_MECHANISM_POLICY5.maxBonus,Math.max(0,100-baseScore),Math.max(0,100-legacyRaw.score))*appliedSupport);
     const bonus=score-baseScore;
     return {baseScore,rawScore:baseScore,rankScore:score,score,mechanismBonus:bonus,mechanismSupport:appliedSupport,
       mechanism:{...full,status:status==='ok'?(full.status||'ok'):status,fusionStatus:status,support:full.support,robustSupport:robust.support,appliedSupport,bonus,gatePassed,gateReason,
-        robustObservedMzs,robustGroups:groups,observedMzs,competition:[],weightPolicy:EI_MECHANISM_POLICY5,
-        disclaimer:EI_MECHANISM_POLICY5.disclaimer+(full.disclaimer?' '+String(full.disclaimer):'')}};
+        robustObservedMzs,robustGroups:groups,observedMzs,competition:[],weightPolicy:EI_MECHANISM_POLICY5,legacyIndependentHit:legacyRaw.hit,iHeuristicAddedExcluded:hasNewI,
+        disclaimer:EI_MECHANISM_POLICY5.disclaimer+(hasNewI?' 新增i经验预测仅参与谱形比较；额外机理奖励使用新增前的独立质量位与原权重。':'')+(full.disclaimer?' '+String(full.disclaimer):'')}};
   }
   function eiMechanismCompetition5(ranked){
     // Explanatory only: equal sets of observed mass positions may admit a distinct
@@ -7197,7 +7936,7 @@ function eiStabilityCheck(input,candidate=null){
         } else state.progress = 0;
       }
     }
-    if (state.activeFrag && !state.activeFrag.schematic) {
+    if (state.activeFrag && canPlayActiveFragment()) {
       const pct = Math.round(state.progress * 100);
       document.getElementById('timeSlider').value = pct;
       document.getElementById('timeText').textContent = pct + '%';
